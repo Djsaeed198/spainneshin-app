@@ -1,0 +1,121 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net (default deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper Functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidForumPost(data) {
+      return data.keys().hasAll(['id', 'title', 'content', 'author', 'userId', 'upvotes', 'category', 'date'])
+        && data.keys().size() <= 9
+        && data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 200
+        && data.content is string && data.content.size() <= 10000
+        && data.author is string && data.author.size() <= 100
+        && data.userId == request.auth.uid
+        && data.upvotes is number
+        && data.category is string && data.category.size() <= 100
+        && data.date is string && data.date.size() <= 50;
+    }
+
+    function isValidForumReply(data) {
+      return data.keys().hasAll(['id', 'author', 'userId', 'content', 'upvotes', 'date'])
+        && data.keys().size() == 6
+        && data.id is string && data.id.size() <= 128
+        && data.author is string && data.author.size() <= 100
+        && data.userId == request.auth.uid
+        && data.content is string && data.content.size() <= 5000
+        && data.upvotes is number
+        && data.date is string && data.date.size() <= 50;
+    }
+
+    function isValidSmartDoc(data) {
+      return data.keys().hasAll(['id', 'name', 'expiryDateStr', 'userId'])
+        && data.keys().size() <= 6
+        && data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 200
+        && data.expiryDateStr is string && data.expiryDateStr.size() <= 100
+        && data.userId == request.auth.uid;
+    }
+
+    function isValidUserContact(data) {
+      return data.keys().hasAll(['id', 'name', 'userId'])
+        && data.keys().size() <= 6
+        && data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 200
+        && (!data.keys().contains('email') || (data.email is string && data.email.size() <= 200))
+        && (!data.keys().contains('phone') || (data.phone is string && data.phone.size() <= 100))
+        && (!data.keys().contains('label') || (data.label is string && data.label.size() <= 100))
+        && data.userId == request.auth.uid;
+    }
+
+    // Forum Posts Collection
+    match /forumPosts/{postId} {
+      allow read, list: if isSignedIn();
+      
+      allow create: if isSignedIn() 
+        && isValidId(postId) 
+        && isValidForumPost(request.resource.data);
+      
+      allow update: if isSignedIn() 
+        && isValidId(postId)
+        && (
+          // Case 1: Author modifies post
+          (request.resource.data.userId == resource.data.userId && isValidForumPost(request.resource.data))
+          || 
+          // Case 2: Upvote increment (Only upvotes changes)
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['upvotes']))
+        );
+        
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Forum Replies Subcollection
+    match /forumPosts/{postId}/replies/{replyId} {
+      allow read, list: if isSignedIn();
+      
+      allow create: if isSignedIn()
+        && isValidId(replyId)
+        && isValidForumReply(request.resource.data);
+        
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && isValidForumReply(request.resource.data);
+        
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Users and their Document Archives
+    match /users/{userId}/smartDocs/{docId} {
+      allow read, delete: if isOwner(userId);
+      
+      allow create, update: if isOwner(userId)
+        && isValidId(docId)
+        && isValidSmartDoc(request.resource.data);
+    }
+
+    // Users and their Saved Contacts
+    match /users/{userId}/contacts/{docId} {
+      allow read, delete: if isOwner(userId);
+      
+      allow create, update: if isOwner(userId)
+        && isValidId(docId)
+        && isValidUserContact(request.resource.data);
+    }
+  }
+}

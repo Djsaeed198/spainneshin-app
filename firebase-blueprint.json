@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "forumPost": {
+      "title": "Forum Post",
+      "description": "A forum discussion post created by an expatriate or student",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "author": { "type": "string" },
+        "userId": { "type": "string" },
+        "upvotes": { "type": "number" },
+        "category": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "repliesCount": { "type": "number" }
+      },
+      "required": ["id", "title", "content", "author", "userId", "upvotes", "category", "date"]
+    },
+    "forumReply": {
+      "title": "Forum Reply",
+      "description": "A reply to a forum discussion post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "author": { "type": "string" },
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "upvotes": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "author", "userId", "content", "upvotes", "date"]
+    },
+    "smartDoc": {
+      "title": "Smart Document",
+      "description": "A scanned immigration document or residency record for tracking expiry dates",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "expiryDateStr": { "type": "string" },
+        "userId": { "type": "string" },
+        "daysRemaining": { "type": "number" }
+      },
+      "required": ["id", "name", "expiryDateStr", "userId"]
+    },
+    "userContact": {
+      "title": "User Contact",
+      "description": "A contact details (translator, helper, or peer) saved or synchronised for immigration guidance",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "label": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["id", "name", "userId"]
+    }
+  },
+  "firestore": {
+    "forumPosts/{postId}": {
+      "schema": "forumPost",
+      "description": "Collection of forum posts"
+    },
+    "forumPosts/{postId}/replies/{replyId}": {
+      "schema": "forumReply",
+      "description": "Subcollection of replies on a post"
+    },
+    "users/{userId}/smartDocs/{docId}": {
+      "schema": "smartDoc",
+      "description": "Scanned documents of a user for expiration tracking"
+    },
+    "users/{userId}/contacts/{contactId}": {
+      "schema": "userContact",
+      "description": "Collection of synced or backed up immigrant contacts"
+    }
+  }
+}
