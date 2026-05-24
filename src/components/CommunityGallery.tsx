@@ -362,7 +362,7 @@ export default function CommunityGallery() {
             <div>
               {/* Photo */}
               <div className="relative aspect-square overflow-hidden bg-slate-100">
-                <img src={photo.url} alt="Community shot" referrerPolicy="no-referrer" className="w-full h-full object-cover select-none" />
+                <img src={photo.url} alt="Community shot" loading="lazy" referrerPolicy="no-referrer" className="w-full h-full object-cover select-none" />
                 <span className="absolute top-2.5 right-2 text-[9px] bg-black/70 text-white font-bold px-2.5 py-1 rounded-md flex items-center gap-1">
                   <Tag className="w-3 h-3 text-red-400" />
                   <span>{photo.tag}</span>

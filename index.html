@@ -1,13 +1,105 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
+    
+    <!-- Dynamic Resource Preconnect Setup to optimize FCP & LCP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    
+    <!-- Primary SEO Metadata -->
+    <title>اسپانیانشین | درگاه هوشمند ایرانیان مقیم اسپانیا (خدمات، اقامت، مالیات و اخبار)</title>
+    <meta name="description" content="جامع‌ترین پرتال همیاری و خدمات هوشمند فارسی‌زبانان مقیم اسپانیا. شامل محاسبه‌گر هوشمند مالیات، ردیاب آنلاین پرونده‌های اقامت، آکادمی زبان بومی، آخرین اخبار عادی‌سازی مهاجران و قوانین جدید الحاق خانواده." />
+    <meta name="keywords" content="اقامت اسپانیا, ایرانیان اسپانیا, تمکن مالی اسپانیا, مهاجرت به اسپانیا, ویزای طلایی اسپانیا, مالیات در اسپانیا, دیجیتال نومد اسپانیا, کار در اسپانیا, پناهندگی اسپانیا, مادرید, بارسلون" />
+    <meta name="author" content="اسپانیانشین - Espanyanexen" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Social Media (WhatsApp, Telegram, Instagram Sharing Card) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://espanyanexen.es" />
+    <meta property="og:title" content="اسپانیانشین | دستیار هوشمند و پرتال ایرانیان مقیم اسپانیا" />
+    <meta property="og:description" content="محاسبه آنلاین مالیات، ردیابی پرونده‌های اقامت، آکادمی لغات ویژه شهرداری و آخرین اخبار مهاجرتی اسپانیا با یک کلیک." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1543783207-ec64e4d96390?w=1200&auto=format&fit=crop&q=80" />
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="اسپانیانشین | دستیار هوشمند ایرانیان مقیم اسپانیا" />
+    <meta name="twitter:description" content="محاسبه آنلاین مالیات مورسیا و مادرید، پیگیری هوشمند اقامت و آموزش‌های رایگان شهروندی." />
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1543783207-ec64e4d96390?w=1200&auto=format&fit=crop&q=80" />
+
+    <!-- Schema.org Structured Data (JSON-LD) for Google Search Rich Snippets -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#c20e1a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "اسپانیانشین",
+        "operatingSystem": "All",
+        "applicationCategory": "BusinessApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "description": "اپلیکیشن و دستیار فوق هوشمند زندگی و قوانین اقامت و امور مالیاتی اسپانیا برای فارسی‌زبانان."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "اسپانیانشین",
+        "alternateName": "Espanyanexen",
+        "url": "https://espanyanexen.es",
+        "description": "پرتال جامع خدمات هوشمند و مجله قوانین اقامتی برای جامعه فارسی‌زبان مقیم کشور اسپانیا",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://espanyanexen.es/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "آیا ویزای طلایی یا گلدن ویزای اسپانیا لغو شده است؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "بله، در قوانین سال ۲۰۲۶ مسیر دریافت ویزای طلایی (Golden Visa) از طریق خرید ملک با ارزش ۵۰۰,۰۰۰ یورو به طور قطعی متوقف شده است. جایگزین‌های محبوب شامل ویزای تمکن مالی و ویزای دیجیتال نومد می‌باشند."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "حداقل درآمد ویزای تمکن مالی در سال ۲۰۲۶ چقدر است؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "بر اساس آخرین شاخص معیشتی عمومی اسپانیا (IPREM) برای سال ۲۰۲۶، متقاضی اصلی به درآمد غیرفعال حداقل ۲,۵۰۰ یورو در ماه نیاز دارد و به ازای همسر و هر فرزند مبالغ اضافی به این شرط مالی افزوده می‌شود."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "قوانین جدید پیوست یا الحاق خانواده در اسپانیا چه تغییراتی داشته است؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "سن فرزندان وابسته قابل الحاق به پرونده والدین از ۱۸ سال به ۲۶ سال افزایش یافته و شرایط پیوستن والدین سالخورده (پدربزرگ و مادربزرگ) کادر الحاقی به شدت تسهیل شده است."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

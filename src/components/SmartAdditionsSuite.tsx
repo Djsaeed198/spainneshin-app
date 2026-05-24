@@ -474,7 +474,9 @@ ACUERDOS:
                 <p className="text-[10px] text-slate-500 font-medium leading-relaxed">
                   توصیه می‌شود دست‌کم ۴۵ روز قبل از این تاریخ مدارک هویتی خود را جهت بازشدن پورتال ثبت مجدد، ارسال بفرمایید.
                 </p>
+                <label htmlFor="renewal-date-picker" className="sr-only">تاریخ سررسید تمدید اقامت</label>
                 <input
+                  id="renewal-date-picker"
                   type="date"
                   value={targetRenewalDate}
                   onChange={(e) => setTargetRenewalDate(e.target.value)}

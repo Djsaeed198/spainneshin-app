@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Host & Sitemap (Optional for SEO)
+Sitemap: https://espanyanexen.es/sitemap.xml
