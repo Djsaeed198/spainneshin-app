@@ -9,6 +9,7 @@ import ServiceFinder from "./components/ServiceFinder";
 import ForumDiscussion from "./components/ForumDiscussion";
 import EventsMarketplace from "./components/EventsMarketplace";
 import ImmigrationSuite from "./components/ImmigrationSuite";
+import { motion, AnimatePresence } from "motion/react";
 
 // Import New Sections
 import CostOfLiving from "./components/CostOfLiving";
@@ -78,6 +79,7 @@ export default function App() {
   const [selectedCity, setSelectedCity] = useState<string>("all");
   const [activeArticle, setActiveArticle] = useState<Article | null>(null);
   const [articleSliderIndex, setArticleSliderIndex] = useState<number>(0);
+  const [isNewsSliderPlaying, setIsNewsSliderPlaying] = useState<boolean>(true);
 
   // Bottom Navigation state
   const [activeSection, setActiveSection] = useState<"home" | "services" | "community" | "tools" | "profile">("home");
@@ -442,143 +444,140 @@ export default function App() {
     },
   ];
 
+  // News Auto-rotation engine
+  useEffect(() => {
+    if (!isNewsSliderPlaying) return;
+    const interval = setInterval(() => {
+      setArticleSliderIndex((prev) => (prev + 1) % articles.length);
+    }, 7000); // Cycles every 7 seconds for pleasant reading pace
+    return () => clearInterval(interval);
+  }, [isNewsSliderPlaying, articles.length]);
+
   return (
     <div className="min-h-screen bg-slate-50 selection:bg-red-550 selection:text-white flex flex-col font-sans pb-24 md:pb-8">
-      
-      {/* Dynamic Points Notification Toast */}
-      {pointsNotification && (
-        <div className="fixed top-20 left-4 bg-emerald-900 border border-emerald-500/30 text-emerald-100 text-xs font-black px-4 py-3 rounded-2xl shadow-xl z-50 flex items-center gap-2 animate-bounce">
-          <Award className="w-4 h-4 text-amber-400" />
-          <span>{pointsNotification}</span>
-        </div>
-      )}
 
-      {/* Smart Redesigned Header Section */}
-      <header className="sticky top-0 bg-white/80 backdrop-blur-xl border-b border-slate-100 z-40 shadow-xs transition-all duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
+      {/* Modern High-End Floating-Glass Header Section */}
+      <header className="sticky top-0 bg-white/90 backdrop-blur-md border-b border-slate-200/60 z-40 transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.03)] selection:bg-red-500">
+        {/* Sleek top ambient Spain colors line */}
+        <div className="h-1 w-full bg-gradient-to-r from-red-600 via-yellow-400 to-red-600 animate-pulse-slow shrink-0" />
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           
           {/* Logo & Branding */}
           <div className="flex items-center gap-3.5">
-            <div className="relative cursor-pointer shrink-0" onClick={() => setActiveSection("home")}>
+            <div className="relative cursor-pointer shrink-0 group" onClick={() => setActiveSection("home")}>
+              <div className="absolute -inset-1.5 bg-gradient-to-r from-red-600 to-yellow-400 rounded-full opacity-30 group-hover:opacity-75 blur-xs transition-opacity duration-300" />
               <img 
                 src={spainIranLogo} 
-                width="44"
-                height="44"
+                width="48"
+                height="48"
                 fetchPriority="high"
-                className="w-11 h-11 rounded-full border-2 border-red-500/20 object-cover shadow-sm hover:scale-105 transition-transform" 
+                className="relative w-12 h-12 rounded-full border-2 border-white object-cover shadow-md group-hover:scale-105 transition-transform duration-300" 
                 alt="اسپانیانشین" 
                 referrerPolicy="no-referrer" 
               />
-              <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center" title="سیستم آنلاین و متصل">
-                <span className="w-1.5 h-1.5 bg-emerald-100 rounded-full animate-ping" />
+              <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center animate-bounce-slow" title="سیستم هوشمند انحصاری فعال">
+                <span className="w-1.5 h-1.5 bg-white rounded-full" />
               </span>
             </div>
             
             <div className="flex flex-col items-start text-right">
               <div className="flex items-center gap-1.5">
-                <span className="text-xl md:text-2xl font-black text-slate-900 tracking-tight cursor-pointer hover:text-red-650 transition-colors" onClick={() => setActiveSection("home")}>
+                <h1 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight cursor-pointer hover:bg-gradient-to-r hover:from-red-600 hover:to-orange-500 hover:bg-clip-text hover:text-transparent transition-all duration-300" onClick={() => setActiveSection("home")}>
                   اسپانیانشین
-                </span>
-                <span className="hidden sm:inline-block text-[8px] bg-red-150 text-red-700 font-extrabold px-1.5 py-0.5 rounded-full">
+                </h1>
+                <span className="hidden sm:inline-block text-[8.5px] bg-red-50 text-red-650 ring-1 ring-red-500/20 font-extrabold px-2 py-0.5 rounded-full tracking-wider animate-pulse">
                   پیشگامان ۲۰۲۶
                 </span>
               </div>
-              <span className="text-[10px] sm:text-[11px] text-slate-500 font-bold tracking-wide mt-0.5">
-                اسپانیانشین (آپلیکیشن خدمات و همبستگی ایرانیان مقیم اسپانیا)
-              </span>
+              <p className="text-[10px] sm:text-[11px] text-slate-500 font-extrabold tracking-wide mt-0.5 flex items-center gap-1">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-red-500" />
+                <span>درگاه هوشمند خدمات و همیاری ایرانیان اسپانیا</span>
+              </p>
             </div>
           </div>
 
-          {/* Desktop Direct Navigation Tabs List (Beautifully Aligned Center) */}
-          <nav className="hidden lg:flex items-center gap-1.5 bg-slate-100/80 p-1 rounded-xl">
+          {/* Desktop Direct Navigation Tabs List (Sophisticated Capsule Navigation) */}
+          <nav className="hidden lg:flex items-center gap-1.5 bg-slate-100/75 border border-slate-200/50 p-1.5 rounded-2xl shadow-inner">
             <button
               onClick={() => setActiveSection("home")}
-              className={`px-3.5 py-1.5 text-xs font-black rounded-lg transition-all cursor-pointer ${
-                activeSection === "home" ? "bg-white text-red-650 shadow-xs" : "text-slate-600 hover:text-slate-900"
+              className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+                activeSection === "home" 
+                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-103" 
+                  : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
               }`}
             >
-              داشبورد خانه
+              <Home className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "home" ? "text-red-500 scale-110" : "text-slate-400"}`} />
+              <span>داشبورد خانه</span>
             </button>
             <button
               onClick={() => setActiveSection("services")}
-              className={`px-3.5 py-1.5 text-xs font-black rounded-lg transition-all cursor-pointer ${
-                activeSection === "services" ? "bg-white text-red-650 shadow-xs" : "text-slate-600 hover:text-slate-900"
+              className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+                activeSection === "services" 
+                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-103" 
+                  : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
               }`}
             >
-              خدمات اقامتی
+              <Briefcase className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "services" ? "text-amber-500 scale-110" : "text-slate-400"}`} />
+              <span>خدمات اقامتی</span>
             </button>
             <button
               onClick={() => setActiveSection("community")}
-              className={`px-3.5 py-1.5 text-xs font-black rounded-lg transition-all cursor-pointer ${
-                activeSection === "community" ? "bg-white text-red-650 shadow-xs" : "text-slate-600 hover:text-slate-900"
+              className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+                activeSection === "community" 
+                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-103" 
+                  : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
               }`}
             >
-              باشگاه جامعه
+              <Users className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "community" ? "text-blue-500 scale-110" : "text-slate-400"}`} />
+              <span>تالار جامعه</span>
             </button>
             <button
               onClick={() => setActiveSection("tools")}
-              className={`px-3.5 py-1.5 text-xs font-black rounded-lg transition-all cursor-pointer ${
-                activeSection === "tools" ? "bg-white text-red-650 shadow-xs" : "text-slate-600 hover:text-slate-900"
+              className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+                activeSection === "tools" 
+                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-103" 
+                  : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
               }`}
             >
-              ابزارهای مراجع
+              <Wrench className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "tools" ? "text-violet-500 scale-110" : "text-slate-400"}`} />
+              <span>ابزارهای مفید</span>
+            </button>
+            <button
+              onClick={() => setActiveSection("profile")}
+              className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+                activeSection === "profile" 
+                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-103" 
+                  : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
+              }`}
+            >
+              <BookOpen className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "profile" ? "text-emerald-500 scale-110" : "text-slate-400"}`} />
+              <span>فرهنگ و قوانین</span>
             </button>
           </nav>
 
-          {/* Slogan and gamification display in Header Left */}
+          {/* City filter selection in Header Left */}
           <div className="flex items-center gap-2.5">
-            {/* Real-time points display */}
-            <div 
-              onClick={() => setActiveSection("profile")}
-              className="flex items-center gap-1.5 bg-amber-500/10 border border-amber-200 text-amber-950 hover:bg-amber-500/15 px-3 py-1.5 rounded-xl cursor-pointer transition-colors shadow-tiny"
-              title="امتیازهای کسب‌شده شما در فروم تفریحی"
-            >
-              <Award className="w-4 h-4 text-amber-600 shrink-0 animate-pulse" />
-              <span className="hidden sm:inline-block text-[11px] font-black">امتیاز اسپانیا:</span>
-              <span className="text-xs font-mono font-black">{espanaPoints}</span>
-            </div>
-
             {/* City Dropdown Selector */}
-            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 focus-within:border-red-400/80 transition-colors">
+            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200/90 rounded-2xl px-3 py-2 focus-within:ring-2 focus-within:ring-red-500/15 focus-within:border-red-500/80 transition-all duration-300 shadow-tiny">
               <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
               <label htmlFor="city-filter-dropdown" className="sr-only">فیلتر منطقه و شهرها</label>
               <select
                 id="city-filter-dropdown"
                 value={selectedCity}
                 onChange={(e) => setSelectedCity(e.target.value)}
-                className="bg-transparent text-[11px] font-black text-slate-750 focus:outline-none cursor-pointer max-w-[90px] md:max-w-[120px] text-right"
+                className="bg-transparent text-[11px] font-black text-slate-750 focus:outline-none cursor-pointer max-w-[95px] md:max-w-[130px] text-right"
               >
                 {CITIES.map((city) => (
                   <option
                     key={city.id}
                     value={city.id}
-                    className="text-slate-800 text-right"
+                    className="text-slate-800 text-right font-black"
                   >
                     {city.name}
                   </option>
                 ))}
               </select>
-            </div>
-
-            {/* Notification Bell Icon */}
-            <button 
-              onClick={() => setActiveSection("profile")}
-              className="relative p-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 transition-colors text-slate-600 hover:text-slate-900 cursor-pointer"
-              title="میز کار و بوق‌های اعلامیه"
-            >
-              <Bell className="w-4 h-4" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-650 rounded-full">
-                <span className="absolute inset-0 bg-red-400 rounded-full animate-ping" />
-              </span>
-            </button>
-
-            {/* User Avatar Initial Badge */}
-            <div
-              className="w-8.5 h-8.5 rounded-full bg-slate-900 border-2 border-white shadow-sm flex items-center justify-center text-white font-extrabold text-[11px] shrink-0 cursor-pointer hover:border-slate-300 transition-colors"
-              onClick={() => setActiveSection("profile")}
-              title="پروفایل کاربری"
-            >
-              AM
             </div>
           </div>
         </div>
@@ -591,20 +590,24 @@ export default function App() {
       </div>
 
       {/* Bottom Floating Super-App Navigation Menu */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-50 py-2.5 shadow-xl flex justify-around items-center md:hidden">
+      <div className="fixed bottom-4 left-4 right-4 bg-slate-955/95 backdrop-blur-xl border border-white/10 z-50 py-3 px-1 rounded-2xl shadow-[0_24px_50px_-10px_rgba(0,0,0,0.5)] flex justify-around items-center md:hidden transition-all duration-300">
         <button
           onClick={() => setActiveSection("home")}
-          className={`flex flex-col items-center gap-1 text-[10px] font-black cursor-pointer transition-colors ${
-            activeSection === "home" ? "text-red-650" : "text-slate-600 hover:text-red-650"
+          className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
+            activeSection === "home" 
+              ? "text-red-400 scale-110 drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]" 
+              : "text-slate-400 hover:text-slate-200"
           }`}
         >
-          <Home className="w-5 h-5 animate-pulse-slow" />
+          <Home className="w-5 h-5" />
           <span>داشبورد (Home)</span>
         </button>
         <button
           onClick={() => setActiveSection("services")}
-          className={`flex flex-col items-center gap-1 text-[10px] font-black cursor-pointer transition-colors ${
-            activeSection === "services" ? "text-red-650" : "text-slate-600 hover:text-red-650"
+          className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
+            activeSection === "services" 
+              ? "text-amber-400 scale-110 drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]" 
+              : "text-slate-400 hover:text-slate-200"
           }`}
         >
           <Briefcase className="w-5 h-5" />
@@ -612,8 +615,10 @@ export default function App() {
         </button>
         <button
           onClick={() => setActiveSection("community")}
-          className={`flex flex-col items-center gap-1 text-[10px] font-black cursor-pointer transition-colors ${
-            activeSection === "community" ? "text-red-650" : "text-slate-600 hover:text-red-650"
+          className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
+            activeSection === "community" 
+              ? "text-blue-400 scale-110 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]" 
+              : "text-slate-400 hover:text-slate-200"
           }`}
         >
           <Users className="w-5 h-5" />
@@ -621,8 +626,10 @@ export default function App() {
         </button>
         <button
           onClick={() => setActiveSection("tools")}
-          className={`flex flex-col items-center gap-1 text-[10px] font-black cursor-pointer transition-colors ${
-            activeSection === "tools" ? "text-red-650" : "text-slate-600 hover:text-red-650"
+          className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
+            activeSection === "tools" 
+              ? "text-violet-400 scale-110 drop-shadow-[0_0_8px_rgba(139,92,246,0.5)]" 
+              : "text-slate-400 hover:text-slate-200"
           }`}
         >
           <Wrench className="w-5 h-5" />
@@ -630,62 +637,108 @@ export default function App() {
         </button>
         <button
           onClick={() => setActiveSection("profile")}
-          className={`flex flex-col items-center gap-1 text-[10px] font-black cursor-pointer transition-colors ${
-            activeSection === "profile" ? "text-red-650" : "text-slate-600 hover:text-red-650"
+          className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
+            activeSection === "profile" 
+              ? "text-indigo-400 scale-110 drop-shadow-[0_0_8px_rgba(99,102,241,0.5)]" 
+              : "text-slate-400 hover:text-slate-200"
           }`}
         >
-          <User className="w-5 h-5" />
-          <span>پروفایل و تنظیمات</span>
+          <BookOpen className="w-5 h-5" />
+          <span>فرهنگ و قوانین</span>
         </button>
       </div>
 
       {/* HEADER TABS switcher for Larger desktop devices */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 hidden md:block">
-        <div className="bg-white border border-slate-200 p-1.5 rounded-2xl shadow-xs flex justify-around">
+        <div className="bg-slate-900/95 border border-slate-800/80 p-2 rounded-3xl shadow-[0_20px_45px_-12px_rgba(15,23,42,0.25)] flex justify-around relative overflow-hidden backdrop-blur-xl">
+          {/* Subtle neon glowing horizontal strip reflecting Spanish colors */}
+          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-red-650 via-amber-500 to-red-650 opacity-90" />
+          
           <button
             onClick={() => setActiveSection("home")}
-            className={`flex-1 py-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
-              activeSection === "home" ? "bg-slate-900 text-white shadow-xs" : "text-slate-550 hover:bg-slate-100"
+            className={`flex-1 py-3.5 px-4 text-xs font-black rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer relative group ${
+              activeSection === "home" 
+                ? "bg-white text-slate-950 shadow-[0_8px_25px_-5px_rgba(255,255,255,0.2)] scale-[1.03] z-10" 
+                : "text-slate-400 hover:text-white hover:bg-white/5 active:scale-95"
             }`}
           >
-            <Home className="w-4 h-4" />
-            <span>داشبورد بومی (Home)</span>
+            <div className="relative">
+              <Home className={`w-4 h-4 transition-transform duration-300 group-hover:scale-115 ${activeSection === "home" ? "text-red-600" : "text-slate-400"}`} />
+              <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
+              <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-400 rounded-full" />
+            </div>
+            <span className="tracking-tight">داشبورد بومی (Home)</span>
+            {activeSection === "home" && (
+              <span className="absolute bottom-1 w-8 h-1 bg-red-650 rounded-full animate-fade-in" />
+            )}
           </button>
+
           <button
             onClick={() => setActiveSection("services")}
-            className={`flex-1 py-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
-              activeSection === "services" ? "bg-slate-900 text-white shadow-xs" : "text-slate-550 hover:bg-slate-100"
+            className={`flex-1 py-3.5 px-4 text-xs font-black rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer relative group ${
+              activeSection === "services" 
+                ? "bg-white text-slate-950 shadow-[0_8px_25px_-5px_rgba(255,255,255,0.2)] scale-[1.03] z-10" 
+                : "text-slate-400 hover:text-white hover:bg-white/5 active:scale-95"
             }`}
           >
-            <Briefcase className="w-4 h-4" />
-            <span>ویزای طلایی و خدمات اقامتی</span>
+            <div className="relative">
+              <Briefcase className={`w-4 h-4 transition-transform duration-300 group-hover:scale-115 ${activeSection === "services" ? "text-amber-500" : "text-slate-400"}`} />
+            </div>
+            <span className="tracking-tight">ویزای طلایی و خدمات اقامتی</span>
+            {activeSection === "services" && (
+              <span className="absolute bottom-1 w-8 h-1 bg-amber-500 rounded-full animate-fade-in" />
+            )}
           </button>
+
           <button
             onClick={() => setActiveSection("community")}
-            className={`flex-1 py-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
-              activeSection === "community" ? "bg-slate-900 text-white shadow-xs" : "text-slate-550 hover:bg-slate-100"
+            className={`flex-1 py-3.5 px-4 text-xs font-black rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer relative group ${
+              activeSection === "community" 
+                ? "bg-white text-slate-950 shadow-[0_8px_25px_-5px_rgba(255,255,255,0.2)] scale-[1.03] z-10" 
+                : "text-slate-400 hover:text-white hover:bg-white/5 active:scale-95"
             }`}
           >
-            <Users className="w-4 h-4" />
-            <span>باشگاه و تالار گفتگو جامعه</span>
+            <div className="relative">
+              <Users className={`w-4 h-4 transition-transform duration-300 group-hover:scale-115 ${activeSection === "community" ? "text-blue-500" : "text-slate-400"}`} />
+            </div>
+            <span className="tracking-tight">باشگاه و تالار گفتگو جامعه</span>
+            {activeSection === "community" && (
+              <span className="absolute bottom-1 w-8 h-1 bg-blue-500 rounded-full animate-fade-in" />
+            )}
           </button>
+
           <button
             onClick={() => setActiveSection("tools")}
-            className={`flex-1 py-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
-              activeSection === "tools" ? "bg-slate-900 text-white shadow-xs" : "text-slate-550 hover:bg-slate-100"
+            className={`flex-1 py-3.5 px-4 text-xs font-black rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer relative group ${
+              activeSection === "tools" 
+                ? "bg-white text-slate-950 shadow-[0_8px_25px_-5px_rgba(255,255,255,0.2)] scale-[1.03] z-10" 
+                : "text-slate-400 hover:text-white hover:bg-white/5 active:scale-95"
             }`}
           >
-            <Wrench className="w-4 h-4" />
-            <span>ابزارهای مفید و دایرکتوری</span>
+            <div className="relative">
+              <Wrench className={`w-4 h-4 transition-transform duration-300 group-hover:scale-115 ${activeSection === "tools" ? "text-violet-500" : "text-slate-400"}`} />
+            </div>
+            <span className="tracking-tight">ابزارهای مفید و دایرکتوری</span>
+            {activeSection === "tools" && (
+              <span className="absolute bottom-1 w-8 h-1 bg-violet-500 rounded-full animate-fade-in" />
+            )}
           </button>
+
           <button
             onClick={() => setActiveSection("profile")}
-            className={`flex-1 py-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
-              activeSection === "profile" ? "bg-slate-900 text-white shadow-xs" : "text-slate-550 hover:bg-slate-100"
+            className={`flex-1 py-3.5 px-4 text-xs font-black rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer relative group ${
+              activeSection === "profile" 
+                ? "bg-white text-slate-950 shadow-[0_8px_25px_-5px_rgba(255,255,255,0.2)] scale-[1.03] z-10" 
+                : "text-slate-400 hover:text-white hover:bg-white/5 active:scale-95"
             }`}
           >
-            <User className="w-4 h-4" />
-            <span>امتیازها، زبان و قوانین طلایی</span>
+            <div className="relative">
+              <BookOpen className={`w-4 h-4 transition-transform duration-300 group-hover:scale-115 ${activeSection === "profile" ? "text-indigo-500" : "text-slate-400"}`} />
+            </div>
+            <span className="tracking-tight">فرهنگ، زبان و قوانین طلایی</span>
+            {activeSection === "profile" && (
+              <span className="absolute bottom-1 w-8 h-1 bg-indigo-500 rounded-full animate-fade-in" />
+            )}
           </button>
         </div>
       </div>
@@ -710,14 +763,14 @@ export default function App() {
 
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-right">
                 <div className="lg:col-span-8 space-y-3">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] bg-white/20 border border-white/10 px-2.5 py-1 rounded-full font-bold">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] bg-white/20 border border-white/15 px-2.5 py-1 rounded-full font-extrabold text-amber-50">
                     <Sparkles className="w-3.5 h-3.5 text-yellow-300 animate-pulse" />
                     <span>به جامعه بزرگ ایرانیان خوش‌نام اسپانیا بپیوندید</span>
                   </span>
-                  <h2 className="text-xl md:text-3xl font-black leading-tight">
-                    اسپانیانشین: از هموار کردن کارهای اداری تا کشف بازار کار
+                  <h2 className="text-xl md:text-3xl font-black leading-tight text-white">
+                    اسپانیانشین: دستیار جامع خدمات، اقامت و همبستگی ایرانیان اسپانیا
                   </h2>
-                  <p className="text-xs md:text-sm text-slate-100 font-medium leading-relaxed max-w-2xl">
+                  <p className="text-xs md:text-sm text-amber-50/90 font-medium leading-relaxed max-w-2xl">
                     خدمات نوین، دستیار هوشمند حقوقی متصل به اسناد دولتی، ردیاب
                     آنلاین کارت اقامت فیزیکی (NIE)، راهبری‌های دقیق همسفران ایرانی،
                     نرخ‌های لحظه‌ای ارز اسپانیا و محاسبات دقیق درصد مالیاتی اسپانیا
@@ -726,28 +779,28 @@ export default function App() {
                 </div>
 
                 {/* Portal Stats Panel */}
-                <div className="lg:col-span-4 bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10 grid grid-cols-3 gap-3 text-center">
+                <div className="lg:col-span-4 bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 grid grid-cols-3 gap-3 text-center">
                   <div>
-                    <span className="text-lg md:text-2xl font-black font-mono">
+                    <span className="text-lg md:text-2xl font-black font-mono text-yellow-300">
                       ۱,۴۲۰+
                     </span>
-                    <span className="text-[10px] text-slate-200 block font-semibold mt-1">
+                    <span className="text-[10px] text-amber-100 block font-bold mt-1">
                       کسب‌وکار فعال
                     </span>
                   </div>
                   <div>
-                    <span className="text-lg md:text-2xl font-black font-mono">
+                    <span className="text-lg md:text-2xl font-black font-mono text-yellow-300">
                       ۱۲+
                     </span>
-                    <span className="text-[10px] text-slate-200 block font-semibold mt-1">
+                    <span className="text-[10px] text-amber-100 block font-bold mt-1">
                       رویداد امروز
                     </span>
                   </div>
                   <div>
-                    <span className="text-lg md:text-2xl font-black font-mono">
+                    <span className="text-lg md:text-2xl font-black font-mono text-yellow-300">
                       ۳۴۰+
                     </span>
-                    <span className="text-[10px] text-slate-200 block font-semibold mt-1">
+                    <span className="text-[10px] text-amber-100 block font-bold mt-1">
                       فارسی‌زبان آنلاین
                     </span>
                   </div>
@@ -761,58 +814,79 @@ export default function App() {
             {/* COST OF LIVING INDEX COMPONENT */}
             <CostOfLiving />
 
-            {/* Quick overview of España Points */}
-            <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 p-5 rounded-3xl flex flex-col md:flex-row justify-between items-center gap-4">
+            {/* Quick overview of España Guidelines */}
+            <div className="bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-150 p-5 rounded-3xl flex flex-col md:flex-row justify-between items-center gap-4 text-right">
               <div className="space-y-1">
-                <h4 className="font-extrabold text-amber-950 text-sm flex items-center justify-end md:justify-start gap-1">
-                  <span>باشگاه جوایز و بازی‌سازی؛ امتیاز اسپانیا! 🎖️</span>
+                <h4 className="font-extrabold text-indigo-950 text-sm flex items-center justify-end md:justify-start gap-1.5">
+                  <BookOpen className="w-4 h-4 text-indigo-600" />
+                  <span>آموزش زبان، راهنماهای تفکیک و رفتار مدنی 🇪🇸</span>
                 </h4>
-                <p className="text-xs text-amber-900 font-semibold">
-                  با نوشتن تجربیات در تلگرام فروم، آپلود مدارک اداری در صندوق امانات یا تایید باربری همسفران، امتیاز کسب کنید و کد تخفیف مشاوره دریافت کنید.
+                <p className="text-xs text-indigo-900 leading-relaxed font-semibold">
+                  برای شروع یادگیری کلمات کلیدی بقا در اسپانیا، آداب نانوشته معاشرت بومی، راهنمای مصور تفکیک زباله و قوانین طلایی زندگی به بخش فرهنگ و قوانین مراجعه کنید.
                 </p>
               </div>
               <button
                 onClick={() => { setActiveSection("profile"); }}
-                className="bg-amber-600 hover:bg-amber-700 text-white text-xs font-black px-4 py-2.5 rounded-xl block cursor-pointer shrink-0"
+                className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black px-4.5 py-2.5 rounded-xl block cursor-pointer shrink-0 transition-all active:scale-95 shadow-md hover:shadow-indigo-200"
               >
-                مشاهده چالش‌ها و جوایز من
+                مشاهده قوانین و فرهنگ
               </button>
             </div>
 
             {/* Magazine and Community Articles Block ("نبض اسپانیا") */}
-            <section className="space-y-5 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-l from-red-500 via-yellow-400 to-red-500"></div>
+            <section className="space-y-6 bg-gradient-to-b from-white to-slate-50/50 rounded-3xl border border-slate-200 p-6 md:p-8 shadow-md relative overflow-hidden transition-all duration-300">
+              {/* Dynamic shining Spanish ambient flag glow top line */}
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red-600 via-amber-400 to-red-600 shadow-sm shadow-red-500/10"></div>
 
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 pt-1 gap-4">
                 <div className="text-right">
                   <h3 className="font-black text-slate-800 text-lg flex items-center gap-2">
-                    <Newspaper className="w-5 h-5 text-red-650" />
+                    <Newspaper className="w-5 h-5 text-red-650 animate-pulse" />
                     <span>نبض اسپانیا (مجله و اخبار کارهای اداری)</span>
                   </h3>
-                  <p className="text-xs text-slate-500 font-semibold">
-                    دانستنی‌های تاییدشده، اخبار و کدهای اقامتی کشور ماتادورها (اسلایدر هوشمند آنلاین)
+                  <p className="text-xs text-slate-500 font-extrabold mt-0.5">
+                    دانستنی‌های تاییدشده، اخبار و کدهای اقامتی کشور ماتادورها (اسلایدر هوشمند آنلاین با چرخش خودکار)
                   </p>
                 </div>
 
-                {/* Slider Navigation Controls */}
-                <div className="flex items-center gap-2.5 self-end sm:self-auto" dir="ltr">
+                {/* Slider Navigation Controls including Play/Pause Toggle */}
+                <div className="flex items-center gap-3.5 self-end sm:self-auto" dir="ltr">
+                  {/* Play/Pause state button */}
                   <button
-                    onClick={() => setArticleSliderIndex((prev) => (prev - 1 + articles.length) % articles.length)}
-                    className="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 hover:text-red-650 transition-all cursor-pointer shadow-xs bg-white active:scale-95 flex items-center justify-center"
-                    title="خبر قبلی"
+                    onClick={() => setIsNewsSliderPlaying(!isNewsSliderPlaying)}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-[10px] font-extrabold transition-all duration-300 cursor-pointer ${
+                      isNewsSliderPlaying 
+                        ? "bg-red-50 border-red-200 text-red-650 hover:bg-red-100/50" 
+                        : "bg-slate-100 border-slate-300 text-slate-600 hover:bg-slate-200/65"
+                    }`}
+                    title={isNewsSliderPlaying ? "توقف چرخش خودکار" : "شروع چرخش خودکار"}
                   >
-                    <ChevronLeft className="w-5 h-5" />
+                    <span className="relative flex h-2 w-2">
+                      {isNewsSliderPlaying && <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>}
+                      <span className={`relative inline-flex rounded-full h-2 w-2 ${isNewsSliderPlaying ? "bg-red-500" : "bg-slate-400"}`}></span>
+                    </span>
+                    <span>{isNewsSliderPlaying ? "درحال پخش" : "متوقف شده"}</span>
                   </button>
-                  <span className="text-[11px] font-mono font-black text-slate-500 min-w-[55px] text-center" dir="rtl">
-                    {articleSliderIndex + 1} از {articles.length}
-                  </span>
-                  <button
-                    onClick={() => setArticleSliderIndex((prev) => (prev + 1) % articles.length)}
-                    className="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 hover:text-red-650 transition-all cursor-pointer shadow-xs bg-white active:scale-95 flex items-center justify-center"
-                    title="خبر بعدی"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={() => setArticleSliderIndex((prev) => (prev - 1 + articles.length) % articles.length)}
+                      className="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 hover:text-red-650 transition-all cursor-pointer shadow-tiny bg-white active:scale-95 flex items-center justify-center"
+                      title="خبر قبلی"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <span className="text-[11px] font-mono font-black text-slate-500 min-w-[55px] text-center" dir="rtl">
+                      {articleSliderIndex + 1} از {articles.length}
+                    </span>
+                    <button
+                      onClick={() => setArticleSliderIndex((prev) => (prev + 1) % articles.length)}
+                      className="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 hover:text-red-650 transition-all cursor-pointer shadow-tiny bg-white active:scale-95 flex items-center justify-center"
+                      title="خبر بعدی"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -821,11 +895,35 @@ export default function App() {
                 {[0, 1, 2, 3].map((offset) => {
                   const targetIndex = (articleSliderIndex + offset) % articles.length;
                   const art = articles[targetIndex];
+                  
+                  // Helper for color-coded category badge
+                  const getCategoryBadgeStyles = (category: string) => {
+                    switch (category) {
+                      case "خبر جدید":
+                        return "bg-gradient-to-l from-red-600 to-orange-500 text-white shadow-xs";
+                      case "امور تحصیلی و شغلی":
+                        return "bg-gradient-to-l from-purple-600 to-indigo-600 text-white shadow-xs";
+                      case "فریلنسری و دورکاری":
+                        return "bg-gradient-to-l from-blue-600 to-cyan-600 text-white shadow-xs";
+                      case "تمکن مالی":
+                        return "bg-gradient-to-l from-emerald-600 to-teal-500 text-white shadow-xs";
+                      case "هشدارهای حقوقی":
+                        return "bg-gradient-to-l from-rose-600 to-pink-500 text-white shadow-xs";
+                      default:
+                        return "bg-gradient-to-l from-slate-700 to-slate-900 text-white shadow-xs";
+                    }
+                  };
+
                   return (
-                    <div
-                      key={art.id + "_" + offset}
+                    <motion.div
+                      key={art.id + "_" + offset + "_" + articleSliderIndex}
+                      initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ duration: 0.4, ease: "easeOut", delay: offset * 0.05 }}
                       onClick={() => setActiveArticle(art)}
-                      className={`bg-slate-50/60 border border-slate-200 rounded-2xl overflow-hidden hover:bg-white hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group h-full ${
+                      onMouseEnter={() => setIsNewsSliderPlaying(false)}
+                      onMouseLeave={() => setIsNewsSliderPlaying(true)}
+                      className={`isolate bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-red-500/30 hover:shadow-[0_12px_32px_rgba(239,68,68,0.11)] transition-all duration-300 cursor-pointer flex flex-col justify-between group h-full relative hover:-translate-y-2 select-none ${
                         offset === 0 ? "flex" : ""
                       } ${
                         offset === 1 ? "hidden md:flex" : ""
@@ -835,37 +933,47 @@ export default function App() {
                         offset === 3 ? "hidden xl:flex" : ""
                       }`}
                     >
+                      {/* Beautiful shine effect on card hover */}
+                      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/10 to-transparent translate-y-full group-hover:-translate-y-full transition-transform duration-1000 ease-in-out pointer-events-none" />
+
                       <div>
-                        <div className="relative aspect-[16/10] overflow-hidden">
+                        {/* Image section with Zoom on hover and Glass badge */}
+                        <div className="relative aspect-[16/10.5] overflow-hidden">
                           <img
                             src={art.imageUrl}
                             alt={art.title}
                             referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-95 group-hover:brightness-100"
                           />
-                          <span className="absolute top-2.5 right-2 aic-badge text-[9px] bg-slate-900/80 text-white font-bold px-2 py-0.5 rounded">
+                          <span className={`absolute top-3 right-3 text-[9px] font-black px-2.5 py-1 rounded-lg ${getCategoryBadgeStyles(art.category)}`}>
                             {art.category}
                           </span>
                         </div>
 
-                        <div className="p-4 text-right space-y-2">
-                          <h4 className="font-bold text-slate-800 text-xs sm:text-sm leading-snug line-clamp-2 h-11 group-hover:text-red-600 transition-colors">
+                        {/* Title and Excerpt */}
+                        <div className="p-5 text-right space-y-2">
+                          <span className="text-[10px] text-slate-400 font-extrabold flex items-center justify-end gap-1">
+                            <span>{art.readTime}</span>
+                            <span className="w-1 h-1 bg-red-400 rounded-full" />
+                          </span>
+                          <h4 className="font-extrabold text-slate-950 text-xs sm:text-[13px] leading-relaxed line-clamp-2 h-11 group-hover:text-red-650 transition-colors duration-300">
                             {art.title}
                           </h4>
-                          <p className="text-[11px] text-slate-400 font-medium line-clamp-2">
+                          <p className="text-[11px] text-slate-500 font-bold line-clamp-2 leading-relaxed h-10 overflow-hidden">
                             {art.excerpt}
                           </p>
                         </div>
                       </div>
 
-                      <div className="p-4 pt-0 text-right flex justify-between items-center text-[10px] text-red-600 font-extrabold border-t border-slate-100 mt-2">
-                        <span>{art.readTime}</span>
-                        <span className="flex items-center gap-1 hover:underline">
+                      {/* Interactive Footer element */}
+                      <div className="p-3.5 mx-4 mb-4 rounded-xl border border-slate-100 bg-slate-50/50 group-hover:bg-red-50/20 group-hover:border-red-100 text-right flex justify-between items-center text-[10px] text-red-650 font-black transition-all duration-300 mt-2">
+                        <span className="flex items-center gap-1 font-extrabold group-hover:translate-x-1 transition-transform">
                           مطالعه کامل مقاله{" "}
                           <ArrowRight className="w-3.5 h-3.5 -scale-x-100" />
                         </span>
+                        <span className="text-[9px] text-slate-400 group-hover:text-red-650 transition-colors">دانشنامه رسمی</span>
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -982,76 +1090,7 @@ export default function App() {
           <div className="space-y-9 animate-fade-in text-right">
             
             {/* Integration Academy (Weekly integration challenges, Culture, Support and Rebajas) */}
-            <IntegrationAcademy onChallengeComplete={(pts, reason) => addEspanaPoints(pts, reason)} />
-
-            {/* GAMIFICATION INTERACTIVE CENTER */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm overflow-hidden relative">
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-l from-amber-500 via-yellow-400 to-amber-500"></div>
-
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-5 text-right w-full">
-                <div>
-                  <h3 className="font-extrabold text-slate-800 text-lg">باشگاه همسفران طلایی؛ درگاه امتیاز اسپانیا! 🎖️</h3>
-                  <p className="text-xs text-slate-500 font-medium mt-1">امتیازهای خود را با خدمات داوطلبانه افزایش داده و کوپن تخفیف مشاورین بگیرید</p>
-                </div>
-
-                <div className="bg-amber-100 border-2 border-amber-300 text-amber-950 px-5 py-3 rounded-2xl text-center shadow-xs shrink-0">
-                  <span className="text-xl font-black font-mono block">{espanaPoints}</span>
-                  <span className="text-[10px] font-black">کل امتیازهای فعال</span>
-                </div>
-              </div>
-
-              {/* Challenges list */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pb-4">
-                <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl text-right flex justify-between items-start">
-                  <button
-                    onClick={() => addEspanaPoints(15, "بازدید از راهنمای زباله‌ها")}
-                    className="text-[10px] bg-indigo-650 text-white font-bold px-2 py-1 rounded cursor-pointer"
-                  >
-                    انجام مأموریت
-                  </button>
-                  <div>
-                    <h5 className="font-black text-slate-800 text-xs text-emerald-700">دپوی تفکیک زباله</h5>
-                    <p className="text-[10px] text-slate-400 font-semibold mt-1">مطالعه قوانین زباله شهرداری</p>
-                    <span className="text-[10px] text-amber-600 font-extrabold mt-1 block">۱۵+ امتیاز اسپانیا</span>
-                  </div>
-                </div>
-
-                <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl text-right flex justify-between items-start">
-                  <button
-                    onClick={() => addEspanaPoints(25, "ارسال نظر برای خدمات پزشکان بومی")}
-                    className="text-[10px] bg-indigo-650 text-white font-bold px-2 py-1 rounded cursor-pointer"
-                  >
-                    انجام مأموریت
-                  </button>
-                  <div>
-                    <h5 className="font-black text-slate-800 text-xs text-emerald-700">ثبت دیدگاه معتبر</h5>
-                    <p className="text-[10px] text-slate-400 font-semibold mt-1">ثبت نظر برای یک کسب‌وکار بومی</p>
-                    <span className="text-[10px] text-amber-600 font-extrabold mt-1 block">۲۵+ امتیاز اسپانیا</span>
-                  </div>
-                </div>
-
-                <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl text-right flex justify-between items-start">
-                  <button
-                    disabled={espanaPoints < 300}
-                    onClick={() => {
-                      if (espanaPoints >= 300) {
-                        setEspanaPoints(prev => prev - 300);
-                        alert("🎉 کوپن طلایی تخفیف فعال شد! کد تخفیف شما: JURADO_ESPANYA_2026 هدیه انحصاری مترجم رسمی قسم داده شده مادرید.");
-                      }
-                    }}
-                    className={`text-[10px] font-bold px-2 py-1 rounded cursor-pointer ${
-                      espanaPoints >= 300 ? "bg-amber-600 text-white hover:bg-amber-700" : "bg-slate-200 text-slate-400 cursor-not-allowed"
-                    }`}
-                  >
-                    طرح مطالبه تخفیف
-                  </button>
-                  <div>
-                    <h5 className="font-black text-slate-800 text-xs">مطالبه کوپن تخفیف ۲۰٪</h5>
-                    <p className="text-[10px] text-slate-400 font-semibold mt-1">نیاز به حداقل ۳۰۰ امتیاز اسپانیا</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <IntegrationAcademy />
 
             {/* Survival Spanish (daily flashcards, podcasts) */}
             <SurvivalSpanish />
@@ -1170,24 +1209,24 @@ export default function App() {
         </div>
       )}
 
-      {/* Unified modern glassmorphism footer */}
-      <footer className="bg-stone-950/95 backdrop-blur-2xl border-t border-white/5 text-stone-300 mt-24 pt-16 pb-8 rounded-t-[2.5rem] relative overflow-hidden shadow-2xl">
+      {/* Unified modern carbon glassmorphism footer */}
+      <footer className="bg-[#0b0f1a] border-t border-slate-800 text-slate-300 mt-24 pt-16 pb-8 rounded-t-[2.5rem] relative overflow-hidden shadow-[0_-12px_40px_rgba(0,0,0,0.15)]">
         {/* Subtle, ambient colorful glows */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-red-650/5 rounded-full blur-[100px] pointer-events-none" />
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-emerald-600/5 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-red-600/5 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-emerald-650/5 rounded-full blur-[120px] pointer-events-none" />
         
-        {/* Artistic top accent line */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 via-yellow-400 via-red-500 to-red-650" />
+        {/* Modern Spanish Caramel Gold top line */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-600 via-yellow-500 to-red-600 shadow-sm" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 pb-12 border-b border-white/5">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 pb-12 border-b border-slate-850">
             
             {/* Branding Column */}
             <div className="col-span-12 lg:col-span-5 flex flex-col space-y-4 text-right">
               <div className="flex items-center gap-4">
                 <img 
                   src={spainIranLogo} 
-                  className="w-14 h-14 rounded-full border-2 border-red-500/20 object-cover shadow-lg hover:rotate-6 hover:scale-105 transition-all duration-500 shrink-0" 
+                  className="w-14 h-14 rounded-full border-2 border-red-500/30 object-cover shadow-2xl hover:rotate-6 hover:scale-105 transition-all duration-500 shrink-0" 
                   alt="لوگو اسپانیانشین" 
                   referrerPolicy="no-referrer" 
                 />
@@ -1196,72 +1235,72 @@ export default function App() {
                     اسپانیانشین
                   </h4>
                   <span className="text-[11px] text-amber-500 font-bold block mt-0.5">
-                    درگاه خدمات هوشمند و انجمن ایرانیان اسپانیا
+                    درگاه خدمات هوشمند و زندگی ایرانیان اسپانیا
                   </span>
                 </div>
               </div>
-              <p className="text-xs text-stone-400 leading-relaxed font-semibold max-w-md">
-                مرجع جامع همیاری، آگاهی از قوانین مهاجرتی، پیگیری پرونده‌های قانونی، محاسبات دقیق مالیاتی و اشتراک‌گذاری تجارب دست‌اول زندگی در شبه‌جزیره ایبریا برای هموطنان گرانقدر.
+              <p className="text-xs text-slate-400 leading-relaxed font-semibold max-w-md">
+                مرجع ردیابی آنلاین پرونده‌های قانونی، محاسبات دقیق مالیاتی، آکادمی تخصصی بقای زبان بومی و اشتراک‌گذاری ایمن تجارب دست‌اول زندگی در شبه‌جزیره ایبریا برای مهاجران و هموطنان گرامی.
               </p>
               <div className="flex flex-wrap gap-2 pt-2 justify-start md:justify-end lg:justify-start">
-                <span className="inline-flex items-center gap-1.5 text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 px-2.5 py-1 rounded-full font-black">
+                <span className="inline-flex items-center gap-1.5 text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-full font-black">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                  بروزرسانی قوانین ۲۰۲۶
+                  قوانین تایید شده ۲۰۲۶
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[10px] bg-red-500/10 text-red-400 border border-red-500/25 px-2.5 py-1 rounded-full font-black">
-                  کاملاً رایگان و صنفی
+                <span className="inline-flex items-center gap-1.5 text-[10px] bg-red-500/10 text-red-00 border border-red-500/20 px-2.5 py-1 rounded-full font-black">
+                  مستقل و کاملاً صنفی
                 </span>
               </div>
             </div>
 
             {/* Live Dual Capitals Time Widget */}
             <div className="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col text-right">
-              <h5 className="font-extrabold text-sm text-stone-100 mb-4 flex items-center justify-start md:justify-end lg:justify-start gap-2">
+              <h5 className="font-extrabold text-sm text-slate-100 mb-4 flex items-center justify-start md:justify-end lg:justify-start gap-2">
                 <Globe className="w-4 h-4 text-amber-500 animate-spin-slow" />
                 <span>ساعت زنده پایتخت‌ها (نبض زمانی)</span>
               </h5>
-              <p className="text-[11px] text-stone-400 mb-4 font-semibold">
-                اطلاع سریع از تفاوت ساعت جهت تسهیل ارتباطات خانوادگی، اداری و تجاری با سرزمین مادری:
+              <p className="text-[11px] text-slate-400 mb-4 font-semibold">
+                اطلاع سریع از تفاوت ساعت جهت تسهیل ارتباطات اداری، تجاری و خانوادگی با سرزمین مادری:
               </p>
               <div className="grid grid-cols-2 gap-4">
                 {/* Madrid Card */}
-                <div className="p-3.5 bg-white/[0.03] border border-white/5 rounded-2xl flex flex-col items-center justify-center text-center shadow-inner hover:bg-white/[0.06] transition-all">
+                <div className="p-3.5 bg-white/[0.02] border border-slate-800/80 rounded-2xl flex flex-col items-center justify-center text-center shadow-inner hover:bg-white/[0.05] hover:border-slate-700/60 transition-all duration-300">
                   <div className="flex items-center gap-1.5 mb-1.5">
                     <span className="text-base">🇪🇸</span>
-                    <span className="text-xs text-stone-300 font-extrabold">مادرید</span>
+                    <span className="text-xs text-slate-300 font-extrabold">مادرید</span>
                   </div>
-                  <span className="font-mono text-2xl font-black tracking-wider text-amber-400 drop-shadow-[0_0_10px_rgba(251,191,36,0.1)]">
+                  <span className="font-mono text-xl sm:text-2xl font-black tracking-wider text-amber-400 drop-shadow-[0_0_10px_rgba(251,191,36,0.1)]">
                     {madridTime || "00:00"}
                   </span>
-                  <span className="text-[9px] text-stone-500 font-bold mt-1">اروپا (CET)</span>
+                  <span className="text-[9px] text-slate-500 font-bold mt-1">اروپا (CET)</span>
                 </div>
 
                 {/* Tehran Card */}
-                <div className="p-3.5 bg-white/[0.03] border border-white/5 rounded-2xl flex flex-col items-center justify-center text-center shadow-inner hover:bg-white/[0.06] transition-all">
+                <div className="p-3.5 bg-white/[0.02] border border-slate-800/80 rounded-2xl flex flex-col items-center justify-center text-center shadow-inner hover:bg-white/[0.05] hover:border-slate-700/60 transition-all duration-300">
                   <div className="flex items-center gap-1.5 mb-1.5">
                     <span className="text-base">🇮🇷</span>
-                    <span className="text-xs text-stone-300 font-extrabold">تهران</span>
+                    <span className="text-xs text-slate-300 font-extrabold">تهران</span>
                   </div>
-                  <span className="font-mono text-2xl font-black tracking-wider text-emerald-400 drop-shadow-[0_0_10px_rgba(52,211,153,0.1)]">
+                  <span className="font-mono text-xl sm:text-2xl font-black tracking-wider text-emerald-400 drop-shadow-[0_0_10px_rgba(52,211,153,0.1)]">
                     {tehranTime || "00:00"}
                   </span>
-                  <span className="text-[9px] text-stone-500 font-bold mt-1">ایران (IRST)</span>
+                  <span className="text-[9px] text-slate-500 font-bold mt-1">ایران (IRST)</span>
                 </div>
               </div>
             </div>
 
             {/* Quick Navigation Sections */}
             <div className="col-span-12 md:col-span-6 lg:col-span-3 flex flex-col text-right">
-              <h5 className="font-extrabold text-sm text-stone-100 mb-4">
+              <h5 className="font-extrabold text-sm text-slate-100 mb-4">
                 ابزارهای کلیدی پرتال
               </h5>
-              <div className="flex flex-col space-y-2.5 text-xs font-bold text-stone-400">
+              <div className="flex flex-col space-y-2.5 text-xs font-bold text-slate-400">
                 <button 
                   onClick={() => {
                     const el = document.getElementById("tax-calculator-container") || document.querySelector("h2");
                     el?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="hover:text-amber-500 transition-colors flex items-center justify-start gap-2 cursor-pointer group text-right w-full"
+                  className="hover:text-amber-500 text-slate-400 transition-colors flex items-center justify-start gap-2 cursor-pointer group text-right w-full"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500 group-hover:bg-amber-500 transition-all"></span>
                   <span>محاسبه‌گر هوشمند مالیات و درآمد</span>
@@ -1270,7 +1309,7 @@ export default function App() {
                   onClick={() => {
                     window.scrollTo({ top: 300, behavior: "smooth" });
                   }}
-                  className="hover:text-amber-500 transition-colors flex items-center justify-start gap-2 cursor-pointer group text-right w-full"
+                  className="hover:text-amber-500 text-slate-400 transition-colors flex items-center justify-start gap-2 cursor-pointer group text-right w-full"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 group-hover:bg-amber-500 transition-all"></span>
                   <span>پیگیری و رصد تمدید اقامت</span>
@@ -1280,7 +1319,7 @@ export default function App() {
                     const el = document.getElementById("integration-academy") || document.querySelector("h2");
                     el?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="hover:text-amber-500 transition-colors flex items-center justify-start gap-2 cursor-pointer group text-right w-full"
+                  className="hover:text-amber-500 text-slate-400 transition-colors flex items-center justify-start gap-2 cursor-pointer group text-right w-full"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-yellow-500 group-hover:bg-amber-500 transition-all"></span>
                   <span>آکادمی بقای اسپانیایی و ادغام</span>
@@ -1290,7 +1329,7 @@ export default function App() {
                     const el = document.getElementById("advanced-suite-heading") || document.getElementById("tools-tabs");
                     el?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="hover:text-amber-500 transition-colors flex items-center justify-start gap-2 cursor-pointer group text-right w-full"
+                  className="hover:text-amber-500 text-slate-400 transition-colors flex items-center justify-start gap-2 cursor-pointer group text-right w-full"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500 group-hover:bg-amber-500 transition-all"></span>
                   <span>ابزارهای تحصیلی، معادل‌سازی و حقوقی</span>
@@ -1301,31 +1340,31 @@ export default function App() {
           </div>
 
           {/* Bottom Bar containing legal text, support link, heart badge, and top anchor */}
-          <div className="mt-8 pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-stone-500 border-t border-white/5">
+          <div className="mt-8 pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-500 border-t border-slate-850">
             
             <div className="text-center md:text-right">
-              <span className="block font-bold text-stone-300">
-                اسپانیانشین (پرتال خدمات و همبستگی ایرانیان مقیم اسپانیا)
+              <span className="block font-bold text-slate-350">
+                اسپانیانشین (درگاه خدمات و همبستگی ایرانیان مقیم اسپانیا)
               </span>
-              <span className="block text-[10px] mt-1 font-semibold text-stone-500">
-                کلیه حقوق معنوی و محتوایی محفوظ است © ۲۰۲۶-۲۰۲۴. هیچ بخشی از مستندات کپی‌برداری غیرمجاز تلقی نمی‌شود.
+              <span className="block text-[10px] mt-1 font-semibold text-slate-500">
+                کلیه حقوق مادی و معنوی محفوظ است © ۲۰۲۶-۲۰۲۴. هیچ بخشی از پرونده‌ها یا مستندات برخط برداشته نمی‌شود.
               </span>
             </div>
 
-            <div className="flex items-center justify-center gap-1 bg-white/[0.02] border border-white/5 px-3 py-1.5 rounded-full text-[10px] font-bold text-stone-400">
+            <div className="flex items-center justify-center gap-1 bg-white/[0.02] border border-slate-800/80 px-3 py-1.5 rounded-full text-[10px] font-bold text-slate-400">
               <span>ساخته شده با</span>
               <Heart className="w-3 h-3 text-red-500 fill-red-500 animate-pulse inline-block" />
-              <span>برای همدلی فارسی‌زبانان عزیز مقیم اسپانیا</span>
+              <span>برای همبستگی فارسی‌زبانان عزیز مقیم اسپانیا</span>
             </div>
 
             <div className="flex items-center gap-4">
               <a
                 href="mailto:support@espanyanexen.com"
-                className="hover:text-amber-500 text-stone-400 transition-colors flex items-center gap-1.5 font-bold"
+                className="hover:text-amber-500 text-slate-400 transition-colors flex items-center gap-1.5 font-bold"
               >
-                <Mail className="w-4 h-4 text-stone-500" /> پشتیبانی پرتال
+                <Mail className="w-4 h-4 text-slate-500" /> پشتیبانی پرتال
               </a>
-              <span className="text-stone-800">|</span>
+              <span className="text-slate-800">|</span>
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="bg-white/5 hover:bg-white/10 text-white rounded-xl px-4 py-2 border border-white/10 transition-all hover:border-amber-500/30 flex items-center gap-1.5 font-extrabold active:scale-95 cursor-pointer"

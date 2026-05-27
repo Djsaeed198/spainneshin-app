@@ -1,5 +1,10 @@
+# robots.txt for EspanyaNeshin (اسپانیانشین)
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
 
-# Host & Sitemap (Optional for SEO)
-Sitemap: https://espanyanexen.es/sitemap.xml
+# Host and Sitemap mapping
+Host: https://espanyaneshin.es
+Sitemap: https://espanyaneshin.es/sitemap.xml

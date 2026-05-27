@@ -30,7 +30,7 @@ interface SmartAdditionsSuiteProps {
 }
 
 export default function SmartAdditionsSuite({ onPointsAdded }: SmartAdditionsSuiteProps) {
-  const [activeTab, setActiveTab] = useState<"residency" | "rate" | "alerts" | "contract">("residency");
+  const [activeTab, setActiveTab] = useState<"rate" | "alerts" | "contract">("rate");
 
   // --- 1. RESIDENCY DASHBOARD STATES ---
   const [residencyPath, setResidencyPath] = useState<"nomad" | "student" | "nonlucrative">("nomad");
@@ -334,15 +334,6 @@ ACUERDOS:
         {/* Categories togglers to match the exact 4 pills of the image screenshots */}
         <div className="flex flex-wrap gap-2.5 bg-slate-100 p-1.5 rounded-2xl shrink-0">
           <button
-            onClick={() => setActiveTab("residency")}
-            className={`text-xs px-3.5 py-2.5 rounded-xl font-black transition-all cursor-pointer flex items-center gap-1.5 ${
-              activeTab === "residency" ? "bg-white text-slate-800 shadow-xs" : "text-slate-500 hover:text-slate-800"
-            }`}
-          >
-            <span>✨</span>
-            <span>بهبود داشبورد اقامت</span>
-          </button>
-          <button
             onClick={() => setActiveTab("rate")}
             className={`text-xs px-3.5 py-2.5 rounded-xl font-black transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === "rate" ? "bg-white text-slate-800 shadow-xs" : "text-slate-500 hover:text-slate-800"
@@ -386,176 +377,6 @@ ACUERDOS:
       )}
 
       {/* ========================================================= */}
-      {/* 🏆 TAB 1: RESIDENCY DASHBOARD UPGRADE */}
-      {activeTab === "residency" && (
-        <div className="space-y-6 animate-fade-in">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            
-            {/* Control Form & Visual Progress Circle */}
-            <div className="lg:col-span-4 bg-slate-50 border border-slate-200 p-5 rounded-2.5xl space-y-5">
-              <div className="text-right">
-                <span className="text-[10px] text-indigo-700 font-black block">گزینه‌های مسیر پرونده اقامتی:</span>
-                <p className="text-[10px] text-slate-400 leading-relaxed mt-0.5">درصد تایید و تکمیل اسناد پرونده بر مبنای درگاه‌های BOE اسپانیا</p>
-              </div>
-
-              {/* Path Switchers */}
-              <div className="grid grid-cols-3 gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
-                <button
-                  onClick={() => setResidencyPath("nomad")}
-                  className={`text-[10px] py-1.5 rounded-lg font-black transition-all cursor-pointer ${
-                    residencyPath === "nomad" ? "bg-indigo-650 text-white" : "text-slate-500 hover:text-slate-800"
-                  }`}
-                >
-                  نومد (Nomad)
-                </button>
-                <button
-                  onClick={() => setResidencyPath("student")}
-                  className={`text-[10px] py-1.5 rounded-lg font-black transition-all cursor-pointer ${
-                    residencyPath === "student" ? "bg-indigo-650 text-white" : "text-slate-500 hover:text-slate-800"
-                  }`}
-                >
-                  تحصیلی
-                </button>
-                <button
-                  onClick={() => setResidencyPath("nonlucrative")}
-                  className={`text-[10px] py-1.5 rounded-lg font-black transition-all cursor-pointer ${
-                    residencyPath === "nonlucrative" ? "bg-indigo-650 text-white font-black" : "text-slate-500 hover:text-slate-800"
-                  }`}
-                >
-                  تمکن مالی
-                </button>
-              </div>
-
-              {/* Circular Gauge visualization */}
-              <div className="flex flex-col items-center justify-center py-2 bg-white border border-slate-150 rounded-2xl relative overflow-hidden">
-                <div className="relative w-32 h-32 flex items-center justify-center">
-                  <svg className="w-full h-full transform -rotate-90">
-                    <circle
-                      cx="64"
-                      cy="64"
-                      r="50"
-                      className="text-slate-100"
-                      strokeWidth="10"
-                      stroke="currentColor"
-                      fill="transparent"
-                    />
-                    <circle
-                      cx="64"
-                      cy="64"
-                      r="50"
-                      className="text-indigo-600 transition-all duration-1000"
-                      strokeWidth="10"
-                      strokeDasharray={2 * Math.PI * 50}
-                      strokeDashoffset={2 * Math.PI * 50 * (1 - progressPercent / 100)}
-                      strokeLinecap="round"
-                      stroke="currentColor"
-                      fill="transparent"
-                    />
-                  </svg>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-2xl font-black font-mono text-slate-800">{progressPercent}%</span>
-                    <span className="text-[8px] text-slate-400 font-extrabold block">اماده‌سازی مدارک</span>
-                  </div>
-                </div>
-
-                <div className="text-center mt-3 mr-1">
-                  <span className="text-[10px] font-black text-slate-700 block">
-                    {completedSteps.length} از {currentSteps.length} مدرک تایید شده است
-                  </span>
-                </div>
-              </div>
-
-              {/* Target Renewals Countdown */}
-              <div className="bg-amber-50/50 border border-amber-100 p-3.5 rounded-xl space-y-1">
-                <div className="flex justify-between items-center text-[10px] font-bold text-amber-900">
-                  <span className="font-mono">{targetRenewalDate}</span>
-                  <span>🗓️ زمان سررسید پرونده بعدی:</span>
-                </div>
-                <p className="text-[10px] text-slate-500 font-medium leading-relaxed">
-                  توصیه می‌شود دست‌کم ۴۵ روز قبل از این تاریخ مدارک هویتی خود را جهت بازشدن پورتال ثبت مجدد، ارسال بفرمایید.
-                </p>
-                <label htmlFor="renewal-date-picker" className="sr-only">تاریخ سررسید تمدید اقامت</label>
-                <input
-                  id="renewal-date-picker"
-                  type="date"
-                  value={targetRenewalDate}
-                  onChange={(e) => setTargetRenewalDate(e.target.value)}
-                  className="w-full mt-2 p-1 px-2 text-[10px] font-mono border border-slate-200 bg-white rounded-lg focus:outline-none"
-                />
-              </div>
-
-            </div>
-
-            {/* Timed Step Flow List */}
-            <div className="lg:col-span-8 bg-white border border-slate-200 p-5 rounded-2.5xl space-y-4">
-              <div className="flex justify-between items-center pb-2 border-b border-slate-100">
-                <span className="text-[9px] bg-indigo-50 text-indigo-800 font-extrabold px-2 py-0.5 rounded">
-                  {residencyPath === "nomad" ? "ویزای فوق تخصصی نومد ۳ ساله" : residencyPath === "student" ? "ویزای ۱ ساله مینی‌کورسی مجمع" : "اقامت مستقل تمکن مالی غیر سودآور"}
-                </span>
-                <h4 className="font-extrabold text-slate-800 text-xs sm:text-sm">گام‌های پیشبرد پرونده و تاییدیه آفیسر پلیس</h4>
-              </div>
-
-              {residencyPath === "nonlucrative" ? (
-                <div className="p-10 text-center space-y-4">
-                  <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center text-amber-650 mx-auto text-xl font-bold">⚠️</div>
-                  <h5 className="font-extrabold text-slate-800 text-xs">قفل هوشمند پرونده تمکن مالی (غیرسودآور)</h5>
-                  <p className="text-[10px] text-slate-500 max-w-sm mx-auto leading-relaxed">
-                    با توجه به حساسیت شدید مراجع کنسولگری اسپانیا روی اقامت تمکن مالی، توصیه می‌شود اسناد حقوقی ملکی و حساب ماهانه خود را ابتدا ممیزی کنید.
-                  </p>
-                  <button
-                    onClick={() => setResidencyPath("nomad")}
-                    className="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-[10px] px-4 py-2 rounded-xl"
-                  >
-                    انتقال به چک‌لیست معتبر نومد دیجیتال
-                  </button>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[380px] overflow-y-auto pr-1">
-                  {currentSteps.map((step, idx) => {
-                    const isChecked = completedSteps.includes(step.id);
-                    return (
-                      <div
-                        key={step.id}
-                        onClick={() => toggleStep(step.id)}
-                        className={`p-3.5 rounded-2xl border text-right cursor-pointer transition-all flex gap-3 ${
-                          isChecked
-                            ? "bg-indigo-50/40 border-indigo-200"
-                            : "bg-white border-slate-200 hover:border-slate-350 hover:bg-slate-50/20"
-                        }`}
-                      >
-                        <div className="pt-0.5 shrink-0">
-                          <div className={`w-5 h-5 rounded-full flex items-center justify-center transition-all ${
-                            isChecked ? "bg-indigo-650 text-white" : "border border-slate-300 text-transparent"
-                          }`}>
-                            <Check className="w-3.5 h-3.5 stroke-[3]" />
-                          </div>
-                        </div>
-
-                        <div className="space-y-1 flex-1">
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="text-[9px] text-slate-400 font-mono">گام {idx + 1}</span>
-                            <span className={`text-[9px] font-bold ${isChecked ? "text-indigo-700" : "text-slate-500"}`}>
-                              {isChecked ? "تکمیل شده" : "نیمه‌کاره"}
-                            </span>
-                          </div>
-                          <h5 className="font-extrabold text-slate-800 text-xs leading-snug">{step.title}</h5>
-                          <p className="text-[10px] text-slate-500 font-medium leading-relaxed">{step.desc}</p>
-                          <p className="text-[9px] text-amber-700 font-bold bg-amber-50/50 p-1 px-2 rounded-md mt-1 border border-amber-100">
-                            💡 {step.tip}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================= */}
       {/* 📊 TAB 2: REAL-TIME EXCHANGE RATE INDEX */}
       {activeTab === "rate" && (
         <div className="space-y-6 animate-fade-in">
@@ -581,11 +402,11 @@ ACUERDOS:
               </div>
 
               {/* Price visual card */}
-              <div className="bg-white border border-slate-200 p-5 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-4">
+              <div className="bg-gradient-to-l from-orange-50 to-amber-50/30 border border-orange-200 p-5 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-4 shadow-xs">
                 <button
                   onClick={triggerRateRefresh}
                   disabled={isRefreshingRate}
-                  className="bg-slate-800 text-white hover:bg-slate-700 active:scale-95 transition-all p-2 px-3 rounded-xl flex items-center gap-1.5 text-xs font-black shrink-0 cursor-pointer"
+                  className="bg-slate-800 text-white hover:bg-slate-750 active:scale-95 transition-all p-2 px-3 rounded-xl flex items-center gap-1.5 text-xs font-black shrink-0 cursor-pointer shadow-xs"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingRate ? "animate-spin" : ""}`} />
                   <span>بروزرسانی مجدد</span>
@@ -593,21 +414,21 @@ ACUERDOS:
 
                 <div className="flex items-center gap-4">
                   <div className="text-right">
-                    <span className="text-[10px] text-slate-400 block font-bold">بذرهای نوسانی بازار آزاد تهران:</span>
+                    <span className="text-[10px] text-orange-850 block font-black">بذرهای نوسانی بازار آزاد تهران:</span>
                     <div className="flex items-center gap-2 mt-1">
                       <span className={`text-[10px] font-black px-2 py-0.5 rounded-md ${
                         dailyChange >= 0 ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
                       }`} dir="ltr">
                         {dailyChange >= 0 ? `+${dailyChange}` : dailyChange}%
                       </span>
-                      <span className="text-xl sm:text-2xl font-black font-mono text-slate-800">
+                      <span className="text-xl sm:text-2xl font-black font-mono text-orange-950">
                         {currentEURPrice.toLocaleString("fa-IR")}
                       </span>
-                      <span className="text-xs font-bold text-slate-600">تومان</span>
+                      <span className="text-xs font-black text-orange-900">تومان</span>
                     </div>
                   </div>
                   
-                  <div className="w-12 h-12 bg-rose-50 rounded-full border border-rose-100 flex items-center justify-center text-xl">
+                  <div className="w-12 h-12 bg-orange-100 rounded-full border border-orange-200 flex items-center justify-center text-xl shadow-inner">
                     💶
                   </div>
                 </div>

@@ -27,48 +27,23 @@ interface IntegrationAcademyProps {
 }
 
 export default function IntegrationAcademy({ onChallengeComplete }: IntegrationAcademyProps) {
-  const [activeTab, setActiveTab] = useState<"challenges" | "culture" | "civic" | "support">("challenges");
-
-  // Integration Challenges States
-  const [challenges, setChallenges] = useState<IntegrationChallenge[]>([
-    {
-      id: "c1",
-      title: "مکالمه کوتاه آسانسوری (Ascensor Chat)",
-      points: 20,
-      description: "با همسایه خود صحبت کنید و کلمه‌ای فراتر از Ola (مانند Hola, ¿qué tal? o ¿Buen día?) استفاده کنید.",
-      completed: false,
-    },
-    {
-      id: "c2",
-      title: "استفاده از اسلنگ بومی (Slang Use)",
-      points: 25,
-      description: "با یک فرد بومی یا باریستا در تلافی محبت کلمه Guay (بسیار عالی) یا Vale (باشه) استفاده کنید.",
-      completed: false,
-    },
-    {
-      id: "c3",
-      title: "تفکیک صددرصدی زباله‌های ارگانیک",
-      points: 15,
-      description: "پسماندهای آلی را درون محفظه قهوه‌ای محله قرار دهید و برچسب بازیافت را مانیتور کنید.",
-      completed: false,
-    },
-  ]);
+  const [activeTab, setActiveTab] = useState<"challenges" | "culture" | "civic" | "support">("culture");
 
   const cultureDictionary: CultureRule[] = [
     {
       title: "بوسه احوالپرسی گونه‌ها (Dos besos)",
       summary: "رایج‌ترین شیوه معارفه صمیمانه بین زن و مرد، یا دو تا زن در حین برخورد اجتماعی اول.",
-      tips: "ابتدا لب خود را به گونه سمت راست (راست خودتان) تکیه دهید و سپس یک کانتکت خفیف با گونه سمت چپ برقرار کنید. نیازی به بوسیدن واقعی نیست، یک صدای ماچ ملایم کافی است. برخورد رسمی در مشاغل دست دادن (Un apretón de manos) است و بوسه ممنوع است.",
+      tips: "ابتدا گونه سمت راست سپس گونه سمت چپ را به صورت نمادین نزدیک کنید. نیازی به تماس شدید لب‌ها نیست. شیوه رسمی کاری همواره دست دادن صمیمانه است.",
     },
     {
-      title: "شاهکار اداری (ماتادور اداری)",
-      summary: "چگونگی مواجهه با مامور ادارات یا پلیس‌های ملی ملی برای جلوگیری از تاخیر پرونده.",
-      tips: "آرامش کلامی کلید اصلی است. از گفتار کلافه خودداری کنید. همیشه قبل از آغاز پرونده با لفظ صمیمانه 'Buenas tardes' o 'Buenos días' ادای احترام کنید. اگر متوجه زبان نشدید، از گفتار 'Por favor, ¿podría hablar más despacio?' (ممکنه لطفا آرام‌تر صحبت کنید؟) استفاده کنید.",
+      title: "ملاقات اداری شایسته (Matador Administrativo)",
+      summary: "چگونگی مواجهه صبورانه با مراجع دولتی اسپانیایی بدون تنش.",
+      tips: "ابتدا با لبخند و لفظ Buenos días یا Buenas tardes شروع کنید. صحبت آرام به زبان اسپانیولی یا خواهش مودبانه جهت کندتر حرف زدن معجزه می‌کند.",
     },
     {
-      title: "تفاوت‌های خلق و خو در منطقه‌ها (Diferencias Regionales)",
-      summary: "تفاوت‌های عمیق عاطفی مابین اهالی ایالت کاتالونیا (بارسلون)، مادرید مرکزی و ایالت‌های جنوبی.",
-      tips: "اهالی کاتالونیا به حریم خصوصی بسیار وفادار و شبیه رفتارهای اروپای شمالی تودار هستند، از سوال درباره درآمد بپرهیزید. اهالی مادرید تند و پرانرژی و رک‌گو هستند. اهالی اندلس (سویل و مالاگا) خنده‌رو، اهل گفت‌وگوی مطول، خوش‌آمدگو و صمیمی هستند.",
+      title: "تفاوت‌های منطقه‌ای خلقیات (Regiones de España)",
+      summary: "تفاوت‌های رفتاری عاطفی ساکنان کاتالونیا، مادرید و جنوب اسپانیا (اندلس).",
+      tips: "کاتالونیایی‌ها حریم خصوصی محکمی دارند؛ مادریدی‌ها پرانرژی و بسیار رک هستند؛ اهالی جنوب بسیار خونگرم، اجتماعی و صمیمی هستند.",
     },
   ];
 
@@ -77,38 +52,73 @@ export default function IntegrationAcademy({ onChallengeComplete }: IntegrationA
       author: "ثنا میرزایی",
       yearsInSpain: 4,
       city: "بارسلون",
-      story: "یادمه ۶ ماه اول مهاجرت در بارسلون همش گریه میکردم. زبانم خوب نبود، فیزیکی تنهای تنها بودم و کارت اقامتم رد شده بود. اما از پا نیفتادم، شروع کردم به گپ زدن تو بازارهای هفتگی و پیدا کردن دوستای صمیمی توی برنامه‌های همسفری. الان خودم یه کافه رو اداره میکنم و اسپانیا برام مثل وطنه. روزای سخت متمادی رو طاقت بیارین، تهش آفتاب اسپانیا در میاد."
+      story: "یادمه ۶ ماه اول مهاجرت در بارسلون همش گریه میکردم. زبانم خیلی قوی نبود و تنهای تنها بودم و سختی‌های اداری منو خسته کرده بود. اما از پا نیفتادم، شروع کردم به صحبت مداوم با مردم محلی و پیدا کردن دوست‌های هم‌سلیقه. الان خودم یه کافه رو اداره میکنم و اسپانیا برام مثل خانه دومه."
     },
     {
-      author: "کیوان رهنما",
+      author: "مهدی علوی",
       yearsInSpain: 6,
       city: "مادرید",
-      story: "کارهای اداری تو اسپانیا مثل یه نبرد می‌مونه (تاسا، سیتا پرویا و ...). من سال اول سر یک اجاره کلاه رفته بود سرم. اما با یادگیری قوانین مدنی و مطالعه کتابچه‌های طلایی یاد گرفتم چطور با اعتماد به نفس از حقم توی اداره مسکن دفاع کنم. الان اینجا یک تیک لنسر موفق هستم و خانواده‌ام هم کنارم هستند. دلتنگی‌ها طبیعیه اما پس از مدتی شهروند آگاه میشید."
+      story: "مهاجرت تجربه شیرین اما پر فراز و نشیبیه. در مادرید یاد گرفتم که چطور با صبوری و گشاده‌رویی می‌توان کارهای قانونی و زندگی روزمره رو با موفقیت جلو برد."
     }
   ];
 
+  // Integration Challenges States
+  const [challenges, setChallenges] = useState<IntegrationChallenge[]>([
+    {
+      id: "ch1",
+      title: "آشنایی با آداب بوسه گونه‌ها",
+      points: 20,
+      description: "مطالعه و درک رسم Dos besos در روابط اجتماعی روزمره برای پیوند فرهنگی صمیمانه.",
+      completed: false
+    },
+    {
+      id: "ch2",
+      title: "آداب و کلام رسمی شهرداری",
+      points: 30,
+      description: "فراگیری جملات بقا برای مکالمه محترمانه در حین مراجعه حضوری به ماموران اداری.",
+      completed: false
+    },
+    {
+      id: "ch3",
+      title: "تقویم حراج‌های Rebajas",
+      points: 15,
+      description: "رعایت زمان‌بندی خریدهای سالانه دولتی در بازه زمستانه و تابستانه رسمی.",
+      completed: false
+    }
+  ]);
+
   const handleCompleteChallenge = (id: string, points: number, title: string) => {
-    setChallenges((prev) =>
-      prev.map((ch) => (ch.id === id ? { ...ch, completed: true } : ch))
+    setChallenges(prev =>
+      prev.map(ch => (ch.id === id ? { ...ch, completed: true } : ch))
     );
     if (onChallengeComplete) {
-      onChallengeComplete(points, `انجام موفقیت‌آمیز چالش «${title}»`);
+      onChallengeComplete(points, `انجام ماموریت شهروندی: ${title}`);
     }
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm overflow-hidden text-right">
-      <div className="flex flex-col lg:flex-row items-center justify-between border-b border-slate-100 pb-5 mb-5 gap-4">
+    <div id="integration-academy" className="bg-white border border-slate-200 p-6 rounded-3xl space-y-6 text-right">
+      
+      {/* Academy Header and Tab Toggler */}
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 pb-4 border-b border-slate-100">
         <div>
           <h3 className="font-black text-slate-800 text-lg flex items-center justify-end lg:justify-start gap-2">
             <span>آکادمی زندگی و پل فرهنگی 🎓</span>
             <span className="bg-purple-100 text-purple-850 text-[10px] font-bold px-2 py-0.5 rounded-md">Integration Academy</span>
           </h3>
-          <p className="text-xs text-slate-400 font-bold">مهارت‌های مدنی، چالش‌های هفتگی کسب امتیاز، تقویم حراج‌های Rebajas و گوش شنوا برای روزهای تنهایی</p>
+          <p className="text-xs text-slate-400 font-bold">مهارت‌های مدنی، آداب رفتار بومی، تقویم حراج‌های Rebajas و گوش شنوا برای روزهای تنهایی</p>
         </div>
 
         {/* Local switcher options */}
         <div className="bg-slate-100 p-1 rounded-xl flex items-center w-full lg:w-auto">
+          <button
+            onClick={() => setActiveTab("challenges")}
+            className={`flex-1 lg:flex-initial text-[11px] font-black py-2 px-3.5 rounded-lg transition-colors cursor-pointer ${
+              activeTab === "challenges" ? "bg-white text-slate-900 shadow-xs" : "text-slate-500 hover:text-slate-800"
+            }`}
+          >
+            🎯 ماموریت‌های شهروندی
+          </button>
           <button
             onClick={() => setActiveTab("support")}
             className={`flex-1 lg:flex-initial text-[11px] font-black py-2 px-3.5 rounded-lg transition-colors cursor-pointer ${
@@ -133,28 +143,20 @@ export default function IntegrationAcademy({ onChallengeComplete }: IntegrationA
           >
             💃 رفتارهای نانوشته بومی
           </button>
-          <button
-            onClick={() => setActiveTab("challenges")}
-            className={`flex-1 lg:flex-initial text-[11px] font-black py-2 px-3.5 rounded-lg transition-colors cursor-pointer ${
-              activeTab === "challenges" ? "bg-white text-slate-900 shadow-xs" : "text-slate-500 hover:text-slate-800"
-            }`}
-          >
-            ⚡ چالش‌های یکپارچگی هفتگی
-          </button>
         </div>
       </div>
 
-      {/* --- TAB 1: WEEKLY CHALLENGES WITH SCORE CALLBACK --- */}
+      {/* --- TAB 1: INTEGRATION CHALLENGES SYSTEM --- */}
       {activeTab === "challenges" && (
-        <div className="space-y-5 animate-fade-in text-right">
+        <div className="space-y-4 animate-fade-in">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {challenges.map((ch) => (
               <div
                 key={ch.id}
-                className={`p-4.5 rounded-2xl border transition-all text-right flex flex-col justify-between ${
-                  ch.completed
-                    ? "bg-slate-50 border-slate-200 opacity-70"
-                    : "bg-white border-purple-200 hover:border-purple-400 hover:shadow-xs"
+                className={`p-4 rounded-2xl border text-right transition-all flex flex-col justify-between ${
+                  ch.completed 
+                    ? "bg-purple-50/20 border-purple-100 opacity-80" 
+                    : "bg-slate-50/50 border-slate-200 hover:bg-white hover:border-purple-200 hover:shadow-xs"
                 }`}
               >
                 <div className="space-y-1.5">
@@ -165,7 +167,7 @@ export default function IntegrationAcademy({ onChallengeComplete }: IntegrationA
                     <Award className="w-4 h-4 text-purple-600" />
                   </div>
                   <h4 className="font-extrabold text-slate-850 text-xs sm:text-sm pt-1">{ch.title}</h4>
-                  <p className="text-[11px] text-slate-450 leading-relaxed font-semibold">{ch.description}</p>
+                  <p className="text-[11px] text-slate-400 leading-relaxed font-semibold">{ch.description}</p>
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 mt-3">
@@ -175,6 +177,7 @@ export default function IntegrationAcademy({ onChallengeComplete }: IntegrationA
                     </span>
                   ) : (
                     <button
+                      type="button"
                       onClick={() => handleCompleteChallenge(ch.id, ch.points, ch.title)}
                       className="w-full bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-black py-1.5 rounded-lg cursor-pointer transition-colors"
                     >
@@ -234,17 +237,17 @@ export default function IntegrationAcademy({ onChallengeComplete }: IntegrationA
               <div className="space-y-3 font-semibold text-xs text-slate-700">
                 <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
                   <strong className="text-slate-900 block mb-1">🚇 رعایت سکوت در اتوبوس و مترو:</strong>
-                  <p className="text-[11px] text-slate-450 leading-relaxed">اسپانیایی‌ها در حین استفاده از حمل و نقل عمومی به شدت با صدای بلند صحبت کردن تلفنی یا پخش موسیقی مخالفت دارند. حتما از هنذفری استفاده کنید.</p>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">اسپانیایی‌ها در حین استفاده از حمل و نقل عمومی به شدت با صدای بلند صحبت کردن تلفنی یا پخش موسیقی مخالفت دارند. حتما از هندزفری استفاده کنید.</p>
                 </div>
 
                 <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
                   <strong className="text-slate-900 block mb-1">🚶 حق تقدم بی‌چون و چرای خط کشی عابر:</strong>
-                  <p className="text-[11px] text-slate-450 leading-relaxed">به محض گذاشتن یک پا بر روی خط سفید عابر پیاده، رانندگان موظف به ترمز صددرصدی هستند. در رانندگی حواستان باشد عدم رعایت حق تقدم عابر با کدهای تخفیفات گواهینامه مجازات دارد.</p>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">به محض گذاشتن یک پا بر روی خط سفید عابر پیاده، رانندگان موظف به ترمز صددرصدی هستند. رعایت حق تقدم عابرین پیاده از وظایف مهم مدنی است.</p>
                 </div>
 
                 <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
                   <strong className="text-slate-900 block mb-1">♻️ تفکیک در ساعات قانونی:</strong>
-                  <p className="text-[11px] text-slate-450 leading-relaxed">شهرداری‌ها خالی کردن زباله‌های عادی را معمولا مابیند ساعت ۲۰:۰۰ الی ۲۳:۰۰ شب مجاز می‌دانند تا بوی نامطبوع در گرمای روز معابر عمومی را در بر نگیرد.</p>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">شهرداری‌ها خالی کردن زباله‌های عادی را معمولا بین ساعت ۲۰:۰۰ الی ۲۳:۰۰ شب مجاز می‌دانند تا بوی نامطبوع معابر عمومی را در بر نگیرد.</p>
                 </div>
               </div>
             </div>
@@ -260,7 +263,7 @@ export default function IntegrationAcademy({ onChallengeComplete }: IntegrationA
                   <ShoppingBag className="w-4 h-4" />
                 </h5>
                 <p className="text-[11px] text-purple-100 font-medium leading-relaxed mt-2">
-                  دولت اسپانیا بر خلاف کشورهای دیگر، تاریخ دقیق فصلی حراج‌ها را تنظیم میکند تا فروشگاه‌ها نتوانند تخفیفات کلاهبرداری بگذارند.
+                  دولت اسپانیا بر خلاف کشورهای دیگر، تاریخ دقیق فصلی حراج‌ها را تنظیم میکند تا فروشگاه‌ها نتوانند تخفیفات غیرواقعی بگذارند.
                 </p>
               </div>
 
@@ -270,12 +273,12 @@ export default function IntegrationAcademy({ onChallengeComplete }: IntegrationA
                   <span>❄️ حراج زمستانه بزرگ (Rebajas de Invierno)</span>
                 </div>
                 <div className="flex justify-between items-center border-b border-white/10 pb-1">
-                  <span className="text-yellow-300 font-mono1">۱ جولای الی ۳۱ آگوست</span>
+                  <span className="text-yellow-300 font-mono">۱ جولای الی ۳۱ آگوست</span>
                   <span>☀️ حراج تابستانه پرطرفدار (Rebajas de Verano)</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-emerald-400">۲۵ الی ۲۸ نوامبر</span>
-                  <span>🔥 جمعه سیاه و سایبر دوشنبه (بزرگ‌ترین فروم)</span>
+                  <span>🔥 جمعه سیاه و سایبر دوشنبه</span>
                 </div>
               </div>
             </div>
@@ -293,7 +296,7 @@ export default function IntegrationAcademy({ onChallengeComplete }: IntegrationA
             <div>
               <h4 className="font-extrabold text-rose-950 text-xs">گوش شنوا و همدردی جامعه ایرانی مقیم اسپانیا (تنهایی مهاجرت)</h4>
               <p className="text-[11px] text-rose-900 font-bold leading-relaxed mt-1">
-                مهاجرت فقط برگه تاییدیه و پول نیست؛ روزهای دلتنگی برای خیابان‌های شلوغ تهران، صدای اذان، بوی نان داغ و دوری از پدر و مادر همواره وجود دارد. خواندن داستان هموطنانی که این روزها را چند سال پیش با موفقیت پشت سر گذاشتند بهترین داروست.
+                مهاجرت فقط برگه تاییدیه و پول نیست؛ روزهای دلتنگی برای خیابان‌های شلوغ تهران، صدای اذان، بوی نان داغ و دوری از پدر و مادر همواره وجود دارد. خواندن داستان هموطنانی که این روزها را با موفقیت پشت سر گذاشتند انگیزه مضاعفی ایجاد میکند.
               </p>
             </div>
           </div>
@@ -302,7 +305,7 @@ export default function IntegrationAcademy({ onChallengeComplete }: IntegrationA
             {stories.map((story, index) => (
               <div
                 key={index}
-                className="bg-white border border-slate-200 p-5 rounded-2xl text-right flex flex-col justify-between hover:border-rose-250 transition-all"
+                className="bg-white border border-slate-200 p-5 rounded-2xl text-right flex flex-col justify-between hover:border-rose-300 transition-all"
               >
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
@@ -311,7 +314,7 @@ export default function IntegrationAcademy({ onChallengeComplete }: IntegrationA
                     </span>
                     <Heart className="w-4 h-4 text-rose-500 fill-rose-100" />
                   </div>
-                  <p className="text-xs text-slate-650 font-semibold leading-relaxed whitespace-pre-line italic">
+                  <p className="text-xs text-slate-600 font-semibold leading-relaxed whitespace-pre-line italic">
                     "{story.story}"
                   </p>
                 </div>

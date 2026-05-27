@@ -213,16 +213,6 @@ export default function ForumDiscussion() {
         >
           🌸 دیوار مهربانی و بخشش وسایل
         </button>
-        <button
-          onClick={() => setSelectedCategory('badges_system')}
-          className={`px-3 py-1.5 rounded-lg border text-xs font-bold shrink-0 transition-all cursor-pointer ${
-            selectedCategory === 'badges_system'
-              ? 'bg-orange-150/20 border-orange-200 text-orange-850'
-              : 'bg-white border-stone-150 text-stone-600 hover:bg-stone-50'
-          }`}
-        >
-          🎖️ نشان‌ها و گیمیفیکیشن کانون
-        </button>
       </div>
 
       {/* Conversations Stack */}
@@ -322,51 +312,7 @@ export default function ForumDiscussion() {
           );
         })()}
 
-        {/* --- SPECIAL VIEW: BADGES AND GAMIFICATION --- */}
-        {selectedCategory === 'badges_system' && (
-          <div className="space-y-5 animate-fade-in text-right">
-            <div className="bg-indigo-50 border border-indigo-200 p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <span className="text-[10px] text-indigo-705 font-bold block">🎖️ پروفایل شایستگی کاربری شما:</span>
-                <h4 className="font-black text-xs sm:text-sm text-indigo-900">همکار گرامی: فرزاد حسینی (مقیم بارسلون)</h4>
-                <p className="text-[11px] text-indigo-800 font-semibold leading-relaxed">
-                  سطح کاربری: <strong className="text-indigo-950">سطح ۴ (یار فعال مادرید)</strong> • امتیاز تعاملی: <strong className="text-indigo-950">۴۲۰ امتیاز (XP)</strong>
-                </p>
-              </div>
-              <div className="bg-white px-4 py-2 rounded-xl text-center border border-indigo-250 font-black text-indigo-900 shrink-0">
-                <span className="text-[9px] text-stone-400 block font-bold">باقیمانده تا لول بعد</span>
-                <span className="text-sm font-mono block">۸۰ XP</span>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <h5 className="font-extrabold text-stone-800 text-xs">مدال‌ها و نشان‌های فعال شما در فروم تفصیلی:</h5>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="bg-white border border-stone-200 p-4 rounded-xl text-center space-y-2">
-                  <div className="text-3xl">🛡️</div>
-                  <h6 className="font-extrabold text-xs text-stone-900">مترجم افتخاری</h6>
-                  <p className="text-[10px] text-stone-400 font-bold">برای ترجمه بیش از ۳ سند عمومی برای دانشجوهای همکار تازه وارد.</p>
-                </div>
-
-                <div className="bg-white border border-stone-200 p-4 rounded-xl text-center space-y-2">
-                  <div className="text-3xl">🩺</div>
-                  <h6 className="font-extrabold text-xs text-stone-900">همیار درمانی</h6>
-                  <p className="text-[10px] text-stone-400 font-bold">برای معرفی داروخانه‌های شبانه‌روزی کانون و خدمات پزشکی با چربی خون.</p>
-                </div>
-
-                <div className="bg-white border border-stone-200 p-4 rounded-xl text-center space-y-2 opacity-50 relative">
-                  <span className="absolute top-2 right-2 text-[9px] bg-stone-100 text-stone-700 font-bold px-1 py-0.5 rounded">قفل شده</span>
-                  <div className="text-3xl filter grayscale">🤝</div>
-                  <h6 className="font-extrabold text-xs text-stone-900">یاریگر مهربانی اسپانیا</h6>
-                  <p className="text-[10px] text-stone-400 font-bold">برای واگذاری رایگان دست‌کم ۲ کالا به هموطنان مهاجر تازه وارد روی دیوار مهربانی.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {selectedCategory !== 'circles' && selectedCategory !== 'kindness' && selectedCategory !== 'badges_system' && (
+        {selectedCategory !== 'circles' && selectedCategory !== 'kindness' && (
           filteredPosts.map((post) => {
             const isExpanded = activePostId === post.id;
             return (
