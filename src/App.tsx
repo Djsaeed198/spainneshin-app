@@ -252,124 +252,33 @@ export default function App() {
 
 نکات کلیدی این مقررات جدید:
 ۱. عدم پذیرش پرونده‌های جدید: از این تاریخ هیچ پرونده‌ی جدیدی بر مبنای ثبت سند ملک پذیرفته نخواهد شد.
-۲. کسانی که پرونده‌ی در جریان دارند: افرادی که پیش از اعلام رسمی قانون، خرید ملک خود را نهایی کرده و فیش ورودی ثبت پرونده دارند، ممکن است طبق حق مکتسبه تحت شرایط خاص مورد بررسی قرار گیرند.
-۳. ویزای طلایی تجاری: سایر دسته‌های ویزای طلایی مانند سرمایه‌گذاری‌های بورسی سنگین یا سرمایه‌گذاری در اوراق قرضه دولتی یا ثبت پروژه‌های استارتاپی با ایجاد شغل گسترده همچنان پابرجاست، اما نیازمند تزریق مبالغ بالاتر با شرایط اداری سخت‌گیرانه‌تری است.
-
-راه‌حل‌های جایگزین برای ایرانیان:
-در غیاب ویزای طلایی، متقاضیان ایرانی عمدتاً به دو مسیر اصلی دیگر روی آورده‌اند:
-• ویزای تمکن مالی (خودحمایتی): برای کسانی که درآمد غیرفعال و ثابت دارند اما اجازه کار استخدامی در اسپانیا را ندارند.
-• ویزای دیجیتال نومد: برای متخصصان فناوری اطلاعات و فریلنسرهایی که با شرکت‌های غیر اسپانیایی کار می‌کنند و درآمد آنلاین ماهیانه بالای ۲۶۰۰ یورو دارند.`,
-    },
-    {
-      id: "art_family_reunification",
-      category: "اقامت و خانواده",
-      title: "تسهیل بی‌سابقه در فرآیند پیوست خانواده (الحاق متقاضیان)",
-      excerpt:
-        "قوانین الحاق جدید اسپانیا سن فرزندان وابسته را از ۱۸ به ۲۶ سال افزایش داد و امکان پیوستن پدربزرگ‌ها و مادربزرگ‌ها را هموار کرد.",
-      readTime: "۳ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=500&auto=format&fit=crop&q=60",
-      content: `دولت اسپانیا با هدف افزایش رفاه و پایداری کانون خانواده‌های مهاجر مقیم، اصلاحات انقلابی جدیدی را در قانون پیوست خانواده (Reagrupación Familiar) اعمال کرده است.
-
-این تغییرات شامل موارد زیر است:
-۱. افزایش سن فرزندان وابسته: در قوانین پیشین، تنها فرزندان زیر ۱۸ سال واجد الحاق بودند. بر اساس بخشنامه جدید، فرزندان مجرد و وابسته تا سن ۲۶ سالگی که در حال تحصیل بوده و فاقد استقلال مالی هستند، می‌توانند به عنوان همراه به پرونده والدین الحاق شوند.
-۲. ادغام آسان‌تر پدربزرگ‌ها و مادربزرگ‌ها: شرایط پیشین برای پیوستن والدین سالخورده نیازمند اثبات سخت‌گیرانه سنین بالای ۶۵ سال با مدارک مالی غیرقابل انعطاف بود. اکنون این فرآیند ساده‌تر شده و دولت با رویکرد انسانی، حضور پدربزرگ‌ها و مادربزرگ‌ها را برای مهار چالش‌های مراقبت از کودکان تسهیل کرده است.
-۳. پذیرش مراقبان قانونی (Caretakers): افرادی که مسئولیت اثبات‌شده نگهداری از اعضای ناتوان یا بیمار خانواده را بر عهده دارند نیز تحت شرایط خاص امکان الحاق در قوانین جدید را یافته‌اند.
-۴. هم‌پوشانی همزمان با حق کار: همسران و همراهان الحاق شده بر خلاف سال‌های گذشته، سریع‌تر حق ورود به بازار کار و ثبت در تامین اجتماعی را دریافت می‌کنند.`,
-    },
-    {
-      id: "art_skilled_jobs_visa",
-      category: "بازار کار و تخصص",
-      title: "رونمایی از ویزای جدید جستجوی کار برای متخصصان و جویندگان کار ماهر",
-      excerpt:
-        "اسپانیا ویزای ویژه‌ای برای نیروهای متبحر حوزه‌های مهندسی، آی‌تی و پزشکی جهت پر کردن خلاء شدید بازار کار عرضه کرد.",
-      readTime: "۴ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&auto=format&fit=crop&q=60",
-      content: `کشور اسپانیا مانند بسیاری از همتایان اروپایی خود با کمبود شدید نیروی کار آزموده و متخصص خصوصاً در حوزه‌های فناوری اطلاعات، مهندسی صنایع، انرژی‌های نو و بخش‌های بهداشتی روبروست. برای برون‌رفت از این مسئله، وزیر مهاجرت اسپانیا از «ویزای جستجوی کار متخصصان ماهر» (Visado de Búsqueda de Empleo para Profesionales Cualificados) رونمایی کرد.
-
-ویژگی‌های منحصر به فرد این ویزای جدید:
-۱. مدت اعتبار اولیه در خاک اسپانیا: این مجوز به متقاضیان اجازه می‌دهد بدون داشتن کارفرمای اولیه، وارد خاک اسپانیا شده و تا سقف ۱۲ ماه به دنبال کار بگردند.
-۲. نحوه امتیاز دهی (Point-Based System): پذیرش بر اساس بررسی مدارک دانشگاهی معتبر، رزومه کاری مستند، سطح آشنایی با زبان‌های خارجی (ترجیحا اسپانیایی و انگلیسی) و رنج سنی متقاضی صورت می‌گیرد.
-۳. عدم لزوم خروج از کشور در زمان بستن قرارداد: به محض یافتن پیشنهاد شغلی متناسب با تحصیلات و توافق با کارفرمای اسپانیایی، اقامت فرد مستقیماً از داخل خاک اسپانیا به اقامت کاری طولانی‌مدت (با قابلیت تمدید صعودی) ویرایش می‌گردد.
-۴. پوشش کامل حوزه‌های دارای اولویت: رشته‌های فناوری، هوش مصنوعی، کادرهای تخصصی درمانی، مهندسی برق و عمران از امتیازات فوق‌العاده بالایی در این سازوکار برخوردارند.`,
-    },
-    {
-      id: "art_visa_duration",
-      category: "قوانین اقامت",
-      title: "تحلیل تغییرات عمده در مدت اعتبار ویزاها و روند اخذ اقامت دائم",
-      excerpt:
-        "جزئیات صدور ویزاهای یک‌ساله اولیه و امکان تبدیل اقامت درون‌خاکی به دائم بدون نیاز به خروج از کشور",
-      readTime: "۴ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&auto=format&fit=crop&q=60",
-      content: `روند اداری صدور اقامت در اسپانیا دستخوش یک بازطراحی ساختاری شده است. سیاست کلان کشور به سمت کاهش زمان صدور کارت اول به یک سال رفته، اما در مقابل، راه‌های تغییر وضعیت (Modificación) به شدت روان‌تر شده‌اند.
-
-تغییرات جزئی به شرح زیر است:
-۱. دوره ۱ ساله اولیه: تقریباً تمام اقامت‌ها (تغییر یافته یا بدو ورود) در پروسه اولیه برای مدت ۱ سال ارائه می‌شوند تا سوابق مالیاتی، بیمه‌ای یا تحصیلی متقاضی راستی‌آزمایی گردد.
-۲. تبدیل مستقیم به اقامت دائم (Larga Duración): بزرگ‌ترین مزیت قوانین مصوب ۲۰۲۶ این است که بروکراسی‌های زمان‌بر حذف شده‌اند. مهاجران قانونی پس از گذراندن سقف تجمیعی ۵ سال سکونت مستمر در کشور، دیگر نیازی به خروج از کشور یا ارسال درخواست‌های مجزا به سفارت‌ها ندارند.
-۳. ساده‌سازی مدارک اداری: برای تمدیدها و تبدیل کارت‌های موقت (مثلا تمدیدهای دو ساله یا تبدیل به دائم)، نیازی به ارسال مکرر تست عدم سوءپیشینه از کشور مبدا نیست، به شرط اینکه متقاضی در طی سال‌های اقامت در اسپانیا فاقد پرونده کیفری ثبت‌شده باشد.
-۴. امکان ثبت دیجیتال از طریق سیستم کلاوه (Cl@ve): سیستم‌های پردازشی شهرداری‌ها و امور مهاجرت کاملا یکپارچه شده‌اند تا پاسخ تمدید کارت‌ها در بازه ۳۰ روزه انجام گیرد.`,
-    },
-    {
-      id: "art_work_from_day1",
-      category: "اشتغال و کار",
-      title: "قانون کار همزمان: امکان کار قانونی مهاجران از روز اول صدور مجوز",
-      excerpt:
-        "اصلاحات سال ۲۰۲۶ مجوزهای اقامتی را به صورت خودکار مجهز به حق کار قانونی از روز نخست کار می‌نماید.",
-      readTime: "۳ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500&auto=format&fit=crop&q=60",
-      content: `یکی از بزرگترین سدهای پیش‌روی مهاجران در گذشته، دوران طولانی انتظار بین دریافت مجوز اقامت و اجازه کار بود. در قوانین پیشین، فرآیند تبدیل اقامت غیرکاری به اقامت با حق کار مستلزم بوروکراسی طولانی‌مدت و گاهی ریجکتی‌های بهانه‌گیرانه بود.
-
-بر اساس قوانین بهورزشده ۲۰۲۶:
-۱. ادغام مجوز اقامت و حق کار (Autorización Única): بخش زیادی از ویزاهای صادره اعم از ویزاهای تحصیلی پیشرفته (مقطع کارشناسی ارشد و دکتری) و ویزاهای خانوادگی به طور خودکار شامل بند "حق کار" (Trabajar por cuenta ajena y propia) از اولین روز اعتبار کارت اقامت هستند.
-۲. حذف محدودیت ۳۰ ساعت در هفته برای دانشجوهای بین‌المللی: در قوانین کنونی اسپانیا، دانشجویانی که در دوره‌های رسمی ثبت‌نام کرده‌اند، لزومی به سپری کردن حداقل ۳ سال تحصیل برای دریافت حق کار تمام‌وقت ندارند و می‌توانند به کارهای تخصصی تحت نظارت دسترسی پیدا کنند.
-۳. ثبت مانیفست اداری آنلاین: کارفرمایان می‌توانند بلافاصله با دریافت شماره NIE هویت متقاضی، کد تامین اجتماعی (Seguridad Social) او را فعال کرده و حقوق و دستمزد وی را پرداخت و مالیات مربوطه را اعمال کنند.`,
-    },
-    {
-      id: "art_homologation_speed",
-      category: "امور تحصیلی و شغلی",
-      title: "سیستم هوشمند دیجیتال و سرعت بی‌سابقه در هومولوگاسیون مدارک تحصیلی",
-      excerpt:
-        "پایان انتظار چندساله پزشکان و مهندسان؛ فرآیند تایید مدارک تحصیلی خارجی در سال ۲۰۲۶ تماماً الکترونیک شد.",
-      readTime: "۵ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=500&auto=format&fit=crop&q=60",
-      content: `سال‌های طولانی انتظار (گاهی تا ۳۶ ماه) برای تایید مدارک تحصیلی پزشکان، کادر درمان و مهندسان غیراروپایی در وزارت علوم اسپانیا همواره یکی از نقاط تاریک بوروکراسی بود. با ورود به سال ۲۰۲۶، دولت از سیستم متمرکز پردازش دیجیتال خودکار مدارک رونمایی کرده است.
-
-آخرین جزئیات این سیستم پلتفرمی جدید:
-۱. کاهش دوره پاسخ‌دهی به ۶ الی ۹ ماه: به لطف پلتفرم یکپارچه هوش مصنوعی وزارت علوم، مدارک تایید شده توسط مراجع ذی‌صلاح در خارج از کشور، پس از بارگذاری الکترونیکی در سیستم با سرعت بالا تطبیق داده می‌شوند.
-۲. استفاده از امضای دیجیتال و بستر بلاک‌چین: برای اصالت‌سنجی ریزنمره‌ها و گواهینامه‌های رسمی، نیازی به مراجعات مکرر به سفارتخانه‌ها یا وزارتخانه‌های مادرید نیست.
-۳. تسهیل ورود کادر پزشکی به سازمان بهداشت عمومی: کمبود محسوس کادر پزشکی در مناطق خودمختار اسپانیا سبب شده فرآیند معادلسازی پزشکان عمومی و متخصصان فوریت‌های درمانی در سرلیست بررسی فوری قرار بگیرد.
-۴. ضرورت آپوستیل (Apostille) و ترجمه رسمی خوورادو (Traducción Jurada): توجه داشته باشید که با وجود دیجیتالی شدن، مدارک همچنان باید ممهور به مهر آپوستیل وزارت امور خارجه بوده و توسط مترجمان رسمی قسم‌خورده وزارت خارجه اسپانیا ترجمه شده باشند.`,
+۲. کسانی که پرونده‌ی در جریان دارند: افرادی که پیش از اعلام رسمی قانون، خرید ملک خود را نهایی کرده و پرونده ثبت نموده‌اند، همچنان تحت فرآیندهای قبلی بررسی و تایید خواهند شد.
+۳. گزینه‌های مهاجرتی جایگزین برتر: در پی لغو این روش، تمرکز اصلی متقاضیان روی ویزای تمکن مالی (No Lucrativa)، ویزای استارت‌آپ و کارآفرینی و همچنین ویزای دیجیتال نومد (Digital Nomad) متمرکز گردیده است که هرکدام نیازمند رعایت شرایط خاص مالی و شغلی می‌باشند.`,
     },
     {
       id: "art_nomad_2026",
       category: "فریلنسری و دورکاری",
-      title: "راهنمای جامع و آخرین به‌روزرسانی شرایط مالی ویزای دیجیتال نومد ۲۰۲۶",
-      excerpt:
-        "شرایط مالی شفاف‌تر، اثبات درآمدهای فریلنسری و تایید مدارک شرکتی برای فریلنسرها و پرسنل کار از راه دور",
+      title: "راهنمای جامع و آخرین به‌روزرسانی شرایط مالی ویزای دیجیتال نومد اسپانیا سال ۲۰۲۶",
+      excerpt: "شرایط مالی شفاف‌تر، اثبات درآمدهای فریلنسری و تایید مدارک شرکتی برای فریلنسرها و پرسنل کار از راه دور",
       readTime: "۵ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&auto=format&fit=crop&q=60",
-      content: `طرح ویزای فریلنسری یا دیجیتال نومد اسپانیا (Digital Nomad) پس از چند سال آزمون و خطا، به بلوغ و ثمردهی کامل در سال ۲۰۲۶ رسیده است. شرایط درآمدی و مالیاتی هم‌اکنون برای متقاضیان شفاف‌تر و امن‌تر شده است.
-
-مشخصات و الزامات دقیق تایید صلاحیت:
-۱. سقف درآمد ماهیانه: مقدار درآمد با توجه به تغییرات حداقل دستمزد اسپانیا (SMI) به‌روز شده و برای متقاضی اصلی معادل ۲,۶۴۰ یورو در ماه است. برای همراه اول (مثلا همسر) حدود ۱,۰۰۰ یورو اضافی و فرزندان بعدی هر کدام ۳۳۰ یورو ماهیانه است.
-۲. بررسی عمیق تراکنش‌ها: بر خلاف گمانه‌زنی‌های گذشته، پرینت حساب‌های بانکی با ثبت تراکنش‌های ماهانه پیوسته و تایید شده توسط کارفرما و صدور فاکتور الزامی است.
-۳. قرار داد معتبر و کتبی: شرکت کارفرما باید دارای قدمت کار بالای ۱ سال باشد و به وضوح در یک رضایت‌نامه رسمی قید کند که کارمند مجاز به انجام وظایف به صورت دورکاری در خاک اسپانیا است.
-۴. تسهیلات ویژه مالیاتی (Beckham Law): کسانی که تحت قانون نومد پذیرفته می‌شوند می‌توانند با ارائه درخواست خود از نرخ ثابت مالیاتی مطلوب (مثلاً ۱۵٪ الی ۲۴٪) تحت شرایط خاص بهره‌مند شده و مالیات تصاعدی عمومی را دور بزنند.`,
+      imageUrl: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&auto=format&fit=crop&q=60",
+      content: `ویزای دیجیتال نومد اسپانیا (Visado para Nómadas Digitales) مناسب متخصصانی است که برای کارفرمای غیر اسپانیایی کار می‌کنند.
+       
+شرایط طلایی:
+۱. حداقل درآمد ماهانه: معادل ۲۰۰٪ حداقل دستمزد ملی اسپانیا است که در حال حاضر حدود ۲۶۴۰ یورو برآورد می‌شود.
+۲. سابقه همکاری: متقاضی باید حداقل ۳ ماه سابقه کار دورکاری با شرکت خارج از اسپانیا داشته باشد.
+۳. تحصیلات یا سابقه کار: داشتن مدرک دانشگاهی مرتبط یا حداقل ۳ سال سابقه کار تخصصی در حوزه مربوطه.
+۴. خلاف گمانه‌زنی‌های گذشته، پرینت حساب‌های بانکی با ثبت تراکنش‌های ماهانه پیوسته و تایید شده توسط کارفرما و صدور فاکتور الزامی است.
+۵. قرار داد معتبر و کتبی: شرکت کارفرما باید دارای قدمت کار بالای ۱ سال باشد و به وضوح در یک رضایت‌نامه رسمی قید کند که کارمند مجاز به انجام وظایف به صورت دورکاری در خاک اسپانیا است.
+۶. تسهیلات ویژه مالیاتی (Beckham Law): کسانی که تحت قانون نومد پذیرفته می‌شوند می‌توانند با ارائه درخواست خود از نرخ ثابت مالیاتی مطلوب (مثلاً ۱۵٪ الی ۲۴٪) تحت شرایط خاص بهره‌مند شده و مالیات تصاعدی عمومی را دور بزنند.`,
     },
     {
       id: "art_non_lucrative_iprem",
       category: "تمکن مالی",
       title: "ضوابط جدید ویزای تمکن مالی اسپانیا (مبنای جدید شاخص IPREM)",
-      excerpt:
-        "بررسی منشأ درآمدها و میزان سپرده و سود سهام طبق آخرین ضرایب شاخص معیشتی IPREM در سال ۲۰۲۶",
+      excerpt: "بررسی منشأ درآمدها و میزان سپرده و سود سهام طبق آخرین ضرایب شاخص معیشتی IPREM در سال ۲۰۲۶",
       readTime: "۴ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=500&auto=format&fit=crop&q=60",
+      imageUrl: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=500&auto=format&fit=crop&q=60",
       content: `ویزای تمکن مالی یا بدون اجازه کار (No Lucrativa)، همچنان یکی از گزینه‌های محبوب خانواده‌های مرفه ایرانی برای اقامت در کشور اسپانیا به شمار می‌رود. با این حال، در قوانین جدید کنترل و نظارت روی منشأ ثروت ملموس‌تر شده است.
 
 جزئیات ارزیابی تمکن مالی:
@@ -381,11 +290,9 @@ export default function App() {
       id: "art_asylum_warning",
       category: "هشدارهای حقوقی",
       title: "افزایش حداکثری نظارت بر پرونده‌های پناهندگی و هشدارهای جدی ۲۰۲۶",
-      excerpt:
-        "نظارت شدید دولت بر پرونده‌ها، آمار ریجکتی بالا و دشواری‌های جدی معیشتی و زندگی در کمپ‌ها",
+      excerpt: "نظارت شدید دولت بر پرونده‌ها، آمار ریجکتی بالا و دشواری‌های جدی معیشتی و زندگی در کمپ‌ها",
       readTime: "۳ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=500&auto=format&fit=crop&q=60",
+      imageUrl: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=500&auto=format&fit=crop&q=60",
       content: `دولت اسپانیا بر اساس تعهدات پیمان جدید مهاجرتی اتحادیه اروپا، مکانیزم‌های سخت‌گیرانه‌ای را برای کنترل پرونده‌های پناهندگی اعمال نموده است. مقامات مهاجرتی اطلاعات نادرست پرونده‌ها را به دقت بررسی کرده و نرخ ریجکتی به شدتی بی‌سابقه افزایش یافته است.
 
 حقایق و چالش‌های مسیر پناهندگی در سال ۲۰۲۶:
@@ -397,12 +304,10 @@ export default function App() {
       id: "art_labor_market_competition",
       category: "بازار کار و تخصص",
       title: "چشم‌انداز رقابت شدید در بازار کار اسپانیا و ضرورت تسلط به زبان بومی",
-      excerpt:
-        "بررسی چالش‌های کاریابی برای غیر اسپانیایی‌زبان‌ها بدون تسلط به زبان اسپانیایی در بازارهای رقابتی",
+      excerpt: "بررسی چالش‌های کاریابی برای غیر اسپانیایی‌زبان‌ها بدون تسلط به زبان اسپانیایی در بازارهای رقابتی",
       readTime: "۴ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=500&auto=format&fit=crop&q=60",
-      content: `علیرغم وجود فرصت‌های رو به رشد شغلی در شهرهایی نظیر بارسلون، مادرید و والنسیا، هجوم مداوم استعدادهای بین‌المللی موجب شده تا رقابت در تصاحب صندلی‌های شغلی به اوج خود برسد.
+      imageUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=500&auto=format&fit=crop&q=60",
+      content: `علیرغم وجود فرصت‌های رو به رشد شغلی در شهرهایی نظیر بارسلون, مادرید و والنسیا، هجوم مداوم استعدادهای بین‌المللی موجب شده تا رقابت در تصاحب صندلی‌های شغلی به اوج خود برسد.
 
 نکاتی که مهاجران ایرانی باید برای ورود موفق به اقتصاد اسپانیا مدنظر داشته باشند:
 ۱. زبان اسپانیایی، کلید بی‌جایگزین: درصد بسیار کمی از کارهای تیمی و دفتری در شرکت‌های داخلی مایل به جذب نیروهای انگلیسی‌زبان مطلق هستند. بدون داشتن حداقل مدرک سطح B2 زبان اسپانیایی (DELE)، شانس پیدا کردن کار تخصصی در بازه متوسط جامعه کاهش چشمگیری دارد.
@@ -413,11 +318,9 @@ export default function App() {
       id: "art1",
       category: "مسکن و اجاره",
       title: "راهنمای گام‌به‌گام اجاره خانه در اسپانیا (تحت قانون LAU)",
-      excerpt:
-        "یافتن خانه مناسب روندی حساس در اسپانیاست. قوانین ودیعه، قراردادهای بلندمدت و اسناد هویتی مورد نیاز مراجع املاک را در این مطلب بشناسید.",
+      excerpt: "یافتن خانه مناسب روندی حساس در اسپانیاست. قوانین ودیعه، قراردادهای بلندمدت و اسناد هویتی مورد نیاز مراجع املاک را در این مطلب بشناسید.",
       readTime: "۶ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&auto=format&fit=crop&q=60",
+      imageUrl: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&auto=format&fit=crop&q=60",
       content: `اجاره ملک مسکونی در اسپانیا تحت چتر قانون تعدیل اجاره‌های شهری (Ley de Arrendamientos Urbanos - LAU) قرار دارد. نکاتی که باید بدانید:
       
 ۱. قرارداد بلندمدت (Contrato de Larga Duración): به طور استاندارد ۵ سال (یا ۷ سال اگر مالک شرکت باشد) تمدید آن بر عهده مستاجر است و مالک نمی‌تواند زودتر از آن شما را بدون علت قانونی مندرج در قرارداد بیرون کند.
@@ -429,316 +332,150 @@ export default function App() {
       id: "art2",
       category: "هزینه‌های زندگی",
       title: "مقایسه هزینه‌های زندگی در شهرهای گوناگون اسپانیا سال ۲۰۲۶",
-      excerpt:
-        "بارسلون و مادرید در صدر فهرست گران‌ترین شهرهای اسپانیا هستند. اما در شهرهایی چون والنسیا، مالاگا یا آلیکانته چقدر می‌توان صرفه‌جویی کرد؟",
+      excerpt: "مقایسه هزینه‌های زندگی در شهرهای گوناگون اسپانیا سال ۲۰۲۶",
       readTime: "۵ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=500&auto=format&fit=crop&q=60",
+      imageUrl: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=500&auto=format&fit=crop&q=60",
       content: `هزینه‌های ماهانه زندگی مستقل برای یک نفر در کلان‌شهرهای متمایز اسپانیا به طور خلاصه بدین ترتیب شرح داده می‌شود:
  
 • مادرید و بارسلون: اجاره مسکن متوسط تک‌خوابه حدود ۸۵۰ الی ۱۲۰۰ یورو است. هزینه‌های جانبی خانه (برق، آب، اینترنت) حدود ۱۵۰ یورو. هزینه کل خوراک و معیشت ماهانه در حدود ۴۰۰ یورو. کل مخارج پایه: ۱,۴۰۰ الی ۱,۸۰۰ یورو در ماه.
 • والنسیا و سویا: اجاره همان شرایط بین ۶۰۰ الی ۸۰۰ یورو است. هزینه‌های عمومی جابه‌جایی و تفریح تا ۲۰٪ ارزان‌تر از بارسلون است. کل مخارج پایه: ۱,۱۰۰ الی ۱,۳۵۰ یورو در ماه.
-• آلیکانته و مورسیا: اجاره‌ها از ۴۵۰ یورو نیز یافت می‌شوند. خوراک دریایی تازه و فیاس محله‌ها هزینه‌ای ملایم دارند. کل مخارج پایه: ۸۵۰ الی ۱,۰۰۰ یورو در ماه.
-نتیجه‌گیری: اگر در استخدام شرکت بین‌المللی با کار از راه دور (Digital Nomad) هستید، آلیکانته یا والنسیا بهترین توازن بین کیفیت آفتاب و ذخیره مالی را دارا هستند.`,
-    },
-    {
-      id: "art3",
-      category: "بهداشت و سلامت",
-      title: "چطور خدمات درمانی و دارویی رایگان دولتی اسپانیا را فعال کنیم؟",
-      excerpt:
-        "ثبت‌نام در سازمان تامین اجتماعی و گرفتن کارت درمانی محلی (TSI) حق مسلم هر ساکن رسمی اسپانیاست. مراحل آن را بیاموزید.",
-      readTime: "۴ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=500&auto=format&fit=crop&q=60",
-      content: `سیستم سلامت عمومی اسپانیا (Sistema Nacional de Salud) یکی از برترین سیستم‌های رفاهی اروپا است. مراحل ورود به شرح زیر است:
- 
-۱. پیش‌نیاز: باید گواهی ثبت‌نام شهرداری فعال (Empadronamiento) داشته باشید.
-۲. مراجعه به شعبه تامین اجتماعی (TGSS): به صورت حضوری یا آنلاین با مدرک اقامت مدارک کاری خود را ارائه دهید تا شماره Seguridad Social برایتان تخصیص یابد.
-۳. گرفتن وقت کلینیک محلی (Centro de Ambulatorio): همراه با برگه امپادرونامیینتو و کدهای کارت هویت به مرکز درمانی نزدیک خود مراجعه و پزشک خانواده (Médico de Cabecera) شخصی انتخاب کنید.
-۴. کارت TSI فیزیکی: کارت درمانی شما از طریق پست ارسال می‌شود. با ارائه این کارت داروهای تجویزی پزشک را با بیش از ۶۰٪ تخفیف دولتی از هر داروخانه‌ای (Farmacia) تحویل بگیرید.`,
-    },
-    {
-      id: "art4",
-      category: "کارآفرینی و قوانین",
-      title: "شرایط دریافت و تغییر ویزای توریستی به دیجیتال نومد اسپانیا",
-      excerpt:
-        "قانون استارت‌آپ‌های اسپانیا شرایط جذابی برای زندگی و کار فریلنسرهای ماورای بحار ایجاد کرده است. شرایط درآمد ثابت ۲۶۰۰ یورویی.",
-      readTime: "۷ دقیقه مطالعه",
-      imageUrl:
-        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&auto=format&fit=crop&q=60",
-      content: `ویزای دیجیتال نومد اسپانیا (Visado para Nómadas Digitales) مناسب متخصصانی است که برای کارفرمای غیر اسپانیایی کار می‌کنند.
-       
-شرایط طلایی:
-۱. حداقل درآمد ماهانه: معادل ۲۰۰٪ حداقل دستمزد ملی اسپانیا اس�        {/* --- SECTION 1: DASHBOARD (HOME) --- */}
-        {activeSection === "home" && (
-          <div className="space-y-9 animate-fade-in text-right">
-            
-            {/* Magazine and Community Articles Block ("نبض اسپانیا") */}
-            <section className="space-y-6 bg-gradient-to-b from-white to-slate-50/50 rounded-3xl border border-slate-200 p-6 md:p-8 shadow-md relative overflow-hidden transition-all duration-300"> right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center animate-bounce-slow" title="سیستم هوشمند انحصاری فعال">
-                <span className="w-1.5 h-1.5 bg-white rounded-full" />
-              </span>
-            </div>
-            
-            <div className="flex flex-col items-start text-right">
-              <div className="flex items-center gap-1.5">
-                <h1 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight cursor-pointer hover:bg-gradient-to-r hover:from-red-600 hover:to-orange-500 hover:bg-clip-text hover:text-transparent transition-all duration-300" onClick={() => setActiveSection("home")}>
-                  اسپانیانشین
-                </h1>
-                <span className="hidden sm:inline-block text-[8.5px] bg-red-50 text-red-650 ring-1 ring-red-500/20 font-extrabold px-2 py-0.5 rounded-full tracking-wider animate-pulse">
-                  پیشگامان ۲۰۲۶
-                </span>
-              </div>
-              <p className="text-[10px] sm:text-[11px] text-slate-500 font-extrabold tracking-wide mt-0.5 flex items-center gap-1">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-red-500" />
-                <span>درگاه هوشمند خدمات و همیاری ایرانیان اسپانیا</span>
-              </p>
+• آلیکانته و مورسیا: اجاره‌ها از ۴۵۰ یورو نیز یافت می‌شوند. خوراک دریایی تازه و تفریحات محله‌ها هزینه‌ای ملایم دارند. کل مخارج پایه: ۸۵۰ الی ۱,۱۰۰ یورو در ماه.`,
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col font-sans selection:bg-red-500/10 selection:text-red-700" dir="rtl">
+      {/* Dynamic Points Alert Notification */}
+      <AnimatePresence>
+        {pointsNotification && (
+          <motion.div
+            initial={{ opacity: 0, y: -50, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.9 }}
+            className="fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-amber-500/30 text-amber-400 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-2xl flex items-center gap-2"
+          >
+            <span>{pointsNotification}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Top Header Navbar */}
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-100 shadow-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+          {/* Logo Brand */}
+          <div className="flex items-center gap-3">
+            <img 
+              src={spainIranLogo} 
+              alt="لوگو اسپانیانشین" 
+              className="w-11 h-11 rounded-full border border-red-200 object-cover shadow-xs cursor-pointer hover:rotate-3 transition-transform" 
+              onClick={() => setActiveSection("home")}
+              referrerPolicy="no-referrer"
+            />
+            <div className="text-right">
+              <h1 className="font-black text-base sm:text-lg text-slate-900 tracking-tight cursor-pointer" onClick={() => setActiveSection("home")}>
+                اسپانیانشین
+              </h1>
+              <span className="text-[10px] text-amber-600 font-black block">پورتال مستقل خدمات و همبستگی</span>
             </div>
           </div>
 
-          {/* Desktop Direct Navigation Tabs List (Sophisticated Capsule Navigation) */}
-          <nav className="hidden lg:flex items-center gap-1.5 bg-slate-100/75 border border-slate-200/50 p-1.5 rounded-2xl shadow-inner">
-            <button
-              onClick={() => setActiveSection("home")}
-              className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer ${
-                activeSection === "home" 
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-103" 
-                  : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
-              }`}
-            >
-              <Home className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "home" ? "text-red-500 scale-110" : "text-slate-400"}`} />
-              <span>داشبورد خانه</span>
-            </button>
-            <button
-              onClick={() => setActiveSection("services")}
-              className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer ${
-                activeSection === "services" 
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-103" 
-                  : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
-              }`}
-            >
-              <Briefcase className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "services" ? "text-amber-500 scale-110" : "text-slate-400"}`} />
-              <span>خدمات اقامتی</span>
-            </button>
-            <button
-              onClick={() => setActiveSection("community")}
-              className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer ${
-                activeSection === "community" 
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-103" 
-                  : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
-              }`}
-            >
-              <Users className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "community" ? "text-blue-500 scale-110" : "text-slate-400"}`} />
-              <span>تالار جامعه</span>
-            </button>
-            <button
-              onClick={() => setActiveSection("immigration")}
-              className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer ${
-                activeSection === "immigration" 
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-103" 
-                  : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
-              }`}
-            >
-              <Compass className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "immigration" ? "text-red-500 scale-110" : "text-slate-400"}`} />
-              <span>روش‌های مهاجرتی</span>
-            </button>
-            <button
-              onClick={() => setActiveSection("tools")}
-              className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer ${
-                activeSection === "tools" 
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-103" 
-                  : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
-              }`}
-            >
-              <Wrench className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "tools" ? "text-violet-500 scale-110" : "text-slate-400"}`} />
-              <span>ابزارهای مفید</span>
-            </button>
-            <button
-              onClick={() => setActiveSection("profile")}
-              className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer ${
-                activeSection === "profile" 
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-103" 
-                  : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
-              }`}
-            >
-              <BookOpen className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "profile" ? "text-emerald-500 scale-110" : "text-slate-400"}`} />
-              <span>فرهنگ و قوانین</span>
-            </button>
+          {/* Desktop Navigation Tabs */}
+          <nav className="hidden md:flex items-center gap-1 bg-slate-100/70 p-1 rounded-2xl border border-slate-200/50">
+            {[
+              { id: "home", label: "داشبورد", icon: Home },
+              { id: "services", label: "خدمات اقامتی", icon: Briefcase },
+              { id: "community", label: "جامعه مقیمان", icon: Users },
+              { id: "immigration", label: "روش‌های مهاجرتی", icon: Compass },
+              { id: "tools", label: "ابزارهای مفید", icon: Wrench },
+              { id: "profile", label: "فرهنگ و قوانین", icon: BookOpen },
+            ].map((tab) => {
+              const TabIcon = tab.icon;
+              const isActive = activeSection === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveSection(tab.id as any)}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-white text-slate-900 shadow-xs"
+                      : "text-slate-500 hover:text-slate-800 hover:bg-slate-50"
+                  }`}
+                >
+                  <TabIcon className={`w-4 h-4 ${isActive ? "text-red-500" : "text-slate-400"}`} />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
           </nav>
 
-          {/* City filter selection in Header Left */}
-          <div className="flex items-center gap-2.5">
-            {/* City Dropdown Selector */}
-            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200/90 rounded-2xl px-3 py-2 focus-within:ring-2 focus-within:ring-red-500/15 focus-within:border-red-500/80 transition-all duration-300 shadow-tiny">
-              <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-              <label htmlFor="city-filter-dropdown" className="sr-only">فیلتر منطقه و شهرها</label>
-              <select
-                id="city-filter-dropdown"
-                value={selectedCity}
-                onChange={(e) => setSelectedCity(e.target.value)}
-                className="bg-transparent text-[11px] font-black text-slate-750 focus:outline-none cursor-pointer max-w-[95px] md:max-w-[130px] text-right"
-              >
-                {CITIES.map((city) => (
-                  <option
-                    key={city.id}
-                    value={city.id}
-                    className="text-slate-800 text-right font-black"
-                  >
-                    {city.name}
-                  </option>
-                ))}
-              </select>
+          {/* User Points Display Badge */}
+          <div className="flex items-center gap-3">
+            <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 px-3.5 py-2 rounded-2xl flex items-center gap-2 shadow-xs">
+              <Award className="w-4 h-4 text-amber-600 animate-bounce" />
+              <div className="text-right">
+                <span className="text-[9px] text-slate-400 block font-bold leading-none">امتیاز اسپانیایی</span>
+                <span className="text-xs sm:text-sm font-mono font-black text-slate-800 leading-none block mt-0.5">
+                  {espanaPoints} <span className="text-[10px] text-amber-600 font-black">SP</span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Trust bar: نوار وضعیت لحظه ای */}
-      <div className="bg-amber-100/70 border-b border-amber-200/50 py-2.5 px-4 text-center text-xs font-bold text-amber-950 flex items-center justify-center gap-2">
-        <span className="w-2.5 h-2.5 bg-amber-500 rounded-full animate-ping shrink-0" />
-        <span>امروز، ۲۳ مه ۲۰۲۶ - اداره مهاجرت اصلی در مادرید باز است. ۱۲ نفر از هموطنان اسپانیانشین امروز موفق به دریافت کارت ده ساله TIE شدند. 🇪🇸</span>
-      </div>
-
-      {/* Bottom Floating Super-App Navigation Menu */}
-      <div className="fixed bottom-4 left-4 right-4 bg-slate-955/95 backdrop-blur-xl border border-white/10 z-50 py-3 px-1 rounded-2xl shadow-[0_24px_50px_-10px_rgba(0,0,0,0.5)] flex justify-around items-center md:hidden transition-all duration-300">
-        <button
-          onClick={() => setActiveSection("home")}
-          className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
-            activeSection === "home" 
-              ? "text-red-400 scale-110 drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]" 
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-        >
-          <Home className="w-5 h-5" />
-          <span>داشبورد (Home)</span>
-        </button>
-        <button
-          onClick={() => setActiveSection("services")}
-          className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
-            activeSection === "services" 
-              ? "text-amber-400 scale-110 drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]" 
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-        >
-          <Briefcase className="w-5 h-5" />
-          <span>خدمات اقامتی</span>
-        </button>
-        <button
-          onClick={() => setActiveSection("community")}
-          className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
-            activeSection === "community" 
-              ? "text-blue-400 scale-110 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]" 
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-        >
-          <Users className="w-5 h-5" />
-          <span>جامعه مقیمان</span>
-        </button>
-        <button
-          onClick={() => setActiveSection("immigration")}
-          className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
-            activeSection === "immigration" 
-              ? "text-red-400 scale-110 drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]" 
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-        >
-          <Compass className="w-5 h-5" />
-          <span>روش‌های مهاجرتی</span>
-        </button>
-        <button
-          onClick={() => setActiveSection("tools")}
-          className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
-            activeSection === "tools" 
-              ? "text-violet-400 scale-110 drop-shadow-[0_0_8px_rgba(139,92,246,0.5)]" 
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-        >
-          <Wrench className="w-5 h-5" />
-          <span>ابزارهای مفید</span>
-        </button>
-        <button
-          onClick={() => setActiveSection("profile")}
-          className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
-            activeSection === "profile" 
-              ? "text-indigo-400 scale-110 drop-shadow-[0_0_8px_rgba(99,102,241,0.5)]" 
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-        >
-          <BookOpen className="w-5 h-5" />
-          <span>فرهنگ و قوانین</span>
-        </button>
-      </div>
-
-
-      {/* Main Container Layout */}
-      <main className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-9 w-full">
-        
-        {/* ================= PANELS ROUTER ================= */}
-
+      {/* Main Layout Area */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
         {/* --- SECTION 1: DASHBOARD (HOME) --- */}
         {activeSection === "home" && (
           <div className="space-y-9 animate-fade-in text-right">
-            
-            {/* Intro Hero with Live Portal Statistics */}
-            <div className="bg-gradient-to-r from-red-650 via-amber-600 to-red-650 bg-red-650 rounded-3xl p-6 md:p-8 text-white relative overflow-hidden shadow-md">
-              {/* Decorative Spanish Flag line on top */}
-              <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-l from-red-500 via-yellow-400 to-red-500"></div>
+            {/* Ambient Hero Card with dual clock and statistics panel */}
+            <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-[#0e172a] text-white rounded-3xl p-6 md:p-8 border border-slate-850 shadow-xl relative overflow-hidden">
+              <div className="absolute top-0 right-1/4 w-72 h-72 bg-red-650/10 rounded-full blur-[80px] pointer-events-none" />
+              <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-emerald-500/10 rounded-full blur-[80px] pointer-events-none" />
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-650 via-yellow-400 to-red-650 shadow-sm" />
 
-              {/* Ambient shapes */}
-              <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 backdrop-blur-md rounded-full -translate-y-1/2 translate-x-1/3 border border-white/20 shadow-lg pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-60 h-60 bg-black/10 rounded-full translate-y-1/3 -translate-x-1/4 blur-xl" />
-
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-right">
-                <div className="lg:col-span-8 space-y-3">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] bg-white/20 border border-white/15 px-2.5 py-1 rounded-full font-extrabold text-amber-50">
-                    <Sparkles className="w-3.5 h-3.5 text-yellow-300 animate-pulse" />
-                    <span>به جامعه بزرگ ایرانیان خوش‌نام اسپانیا بپیوندید</span>
-                  </span>
-                  <h2 className="text-xl md:text-3xl font-black leading-tight text-white">
-                    اسپانیانشین: دستیار جامع خدمات، اقامت و همبستگی ایرانیان اسپانیا
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div className="lg:col-span-8 space-y-4">
+                  <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-3 py-1 rounded-full text-xs font-bold text-amber-400">
+                    <Sparkles className="w-3.5 h-3.5 animate-pulse" />
+                    <span>پورتال مستقل و صنفی ایرانیان مقیم اسپانیا</span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl md:text-3xl font-black leading-snug">
+                    به پرتال هوشمند و جامعه همبستگی <span className="bg-gradient-to-l from-red-450 via-amber-400 to-yellow-300 bg-clip-text text-transparent">اسپانیانشین</span> خوش آمدید
                   </h2>
-                  <p className="text-xs md:text-sm text-amber-50/90 font-medium leading-relaxed max-w-2xl">
-                    خدمات نوین، دستیار هوشمند حقوقی متصل به اسناد دولتی، ردیاب
-                    آنلاین کارت اقامت فیزیکی (NIE)، راهبری‌های دقیق همسفران ایرانی،
-                    نرخ‌های لحظه‌ای ارز اسپانیا و محاسبات دقیق درصد مالیاتی اسپانیا
-                    (IRPF).
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-semibold max-w-2xl">
+                    جامع‌ترین درگاه آنلاین خدمات زندگی در کشور ماتادورها؛ شامل سامانه‌های هوشمند ردیابی پرونده‌های فیزیکی اقامت (NIE)، محاسبات دقیق مالیاتی (IRPF)، آکادمی بقای زبان و ارتباطات، نرخ‌های واقعی برخط ارز، و همسفریابی ایمن.
                   </p>
                 </div>
 
-                {/* Portal Stats Panel */}
-                <div className="lg:col-span-4 bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 grid grid-cols-3 gap-3 text-center">
+                <div className="lg:col-span-4 bg-white/5 backdrop-blur-md rounded-2xl p-5 border border-white/10 grid grid-cols-3 gap-3 text-center">
                   <div>
-                    <span className="text-lg md:text-2xl font-black font-mono text-yellow-300">
+                    <span className="text-lg md:text-2xl font-black font-mono text-yellow-300 block">
                       ۱,۴۲۰+
                     </span>
-                    <span className="text-[10px] text-amber-100 block font-bold mt-1">
+                    <span className="text-[10px] text-amber-100 block font-black mt-1">
                       کسب‌وکار فعال
                     </span>
                   </div>
                   <div>
-                    <span className="text-lg md:text-2xl font-black font-mono text-yellow-300">
+                    <span className="text-lg md:text-2xl font-black font-mono text-yellow-300 block">
                       ۱۲+
                     </span>
-                    <span className="text-[10px] text-amber-100 block font-bold mt-1">
+                    <span className="text-[10px] text-amber-100 block font-black mt-1">
                       رویداد امروز
                     </span>
                   </div>
                   <div>
-                    <span className="text-lg md:text-2xl font-black font-mono text-yellow-300">
+                    <span className="text-lg md:text-2xl font-black font-mono text-yellow-300 block">
                       ۳۴۰+
                     </span>
-                    <span className="text-[10px] text-amber-100 block font-bold mt-1">
+                    <span className="text-[10px] text-amber-100 block font-black mt-1">
                       فارسی‌زبان آنلاین
                     </span>
                   </div>
                 </div>
               </div>
             </div>
-
-            {/* Smart Additions suite featuring requested items */}
-            <SmartAdditionsSuite onPointsAdded={(pts, reason) => addEspanaPoints(pts, reason)} />
-
-            {/* COST OF LIVING INDEX COMPONENT */}
-            <CostOfLiving />
 
             {/* Quick overview of España Guidelines */}
             <div className="bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-150 p-5 rounded-3xl flex flex-col md:flex-row justify-between items-center gap-4 text-right">
