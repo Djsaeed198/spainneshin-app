@@ -12,23 +12,17 @@ import ImmigrationSuite from "./components/ImmigrationSuite";
 import { motion, AnimatePresence } from "motion/react";
 
 // Import New Sections
-import CostOfLiving from "./components/CostOfLiving";
 import CommunityGallery from "./components/CommunityGallery";
 import SurvivalSpanish from "./components/SurvivalSpanish";
 import CarpoolNetworking from "./components/CarpoolNetworking";
 import GoldenRules from "./components/GoldenRules";
-import AdvToolsSuite from "./components/AdvToolsSuite";
-import SmartAdditionsSuite from "./components/SmartAdditionsSuite";
 
 // Import Completed Smart Features
-import GoogleCalendarSync from "./components/GoogleCalendarSync";
-import AILegalNavigator from "./components/AILegalNavigator";
 import LocalExperienceMapper from "./components/LocalExperienceMapper";
 import FinancialSmartManager from "./components/FinancialSmartManager";
-import DigitalPaperworkWizard from "./components/DigitalPaperworkWizard";
 import IntegrationAcademy from "./components/IntegrationAcademy";
-import WorkspaceIntegrationHub from "./components/WorkspaceIntegrationHub";
 import ImmigrationAdvisorSystem from "./components/ImmigrationAdvisorSystem";
+import ImmigrationMethods from "./components/ImmigrationMethods";
 
 import {
   BookOpen,
@@ -61,7 +55,8 @@ import {
   Calendar,
   Globe,
   Heart,
-  ArrowUp
+  ArrowUp,
+  Compass
 } from "lucide-react";
 
 interface Article {
@@ -81,8 +76,13 @@ export default function App() {
   const [articleSliderIndex, setArticleSliderIndex] = useState<number>(0);
   const [isNewsSliderPlaying, setIsNewsSliderPlaying] = useState<boolean>(true);
 
+  // Newsletter subscription states
+  const [newsletterEmail, setNewsletterEmail] = useState<string>("");
+  const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [newsletterMessage, setNewsletterMessage] = useState<string>("");
+
   // Bottom Navigation state
-  const [activeSection, setActiveSection] = useState<"home" | "services" | "community" | "tools" | "profile">("home");
+  const [activeSection, setActiveSection] = useState<"home" | "services" | "community" | "tools" | "profile" | "immigration">("home");
 
   // Dynamic clocks for Spain & Iran (UTC times for dual-capitals)
   const [madridTime, setMadridTime] = useState<string>("");
@@ -142,6 +142,38 @@ export default function App() {
     setTimeout(() => {
       setPointsNotification(null);
     }, 4500);
+  };
+
+  const handleNewsletterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+
+    setNewsletterStatus("submitting");
+
+    setTimeout(() => {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(newsletterEmail)) {
+        setNewsletterStatus("error");
+        setNewsletterMessage("لطفاً یک نشانی ایمیل معتبر وارد کنید.");
+        return;
+      }
+
+      const subscribers = localStorage.getItem("sp_subscribers") || "[]";
+      try {
+        const parsed = JSON.parse(subscribers);
+        if (!parsed.includes(newsletterEmail)) {
+          parsed.push(newsletterEmail);
+          localStorage.setItem("sp_subscribers", JSON.stringify(parsed));
+          addEspanaPoints(30, "عضویت در خبرنامه هفتگی پایش تغییرات اقامتی");
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
+      setNewsletterStatus("success");
+      setNewsletterMessage("اشتراک شما با موفقیت فعال شد! هر شنبه صبح آخرین تحولات قوانین مهاجرتی را دریافت خواهید کرد.");
+      setNewsletterEmail("");
+    }, 1000);
   };
 
   // High quality articles specifically tailored to Persian immigrants in Spain
@@ -437,46 +469,12 @@ export default function App() {
       content: `ویزای دیجیتال نومد اسپانیا (Visado para Nómadas Digitales) مناسب متخصصانی است که برای کارفرمای غیر اسپانیایی کار می‌کنند.
        
 شرایط طلایی:
-۱. حداقل درآمد ماهانه: معادل ۲۰۰٪ حداقل دستمزد ملی اسپانیا است که برای سال ۲۰۲۶ حدود ۲,۶۴۰ یورو ماهانه محاسبه می‌گردد.
-۲. اثبات سابقه کار کارفرما: باید نشان دهید بیش از ۳ ماه است با شرکت خارجی کار می‌کنید و شرکت اجازه کار راه دور به شما می‌دهد.
-۳. مدارک دانشگاهی: مدرک اتمام تحصیلات لیسانس یا اثبات ۳ سال تجربه حرفه‌ای قوی در رشته مربوطه.
-۴. روش اقدام: می‌توانید مستقیم از داخل اسپانیا (با ویزای توریستی معتبر) درخواست ۳ ساله بدهید که مستقیماً به ثبت اقامت دائمی منجر می‌گردد.`,
-    },
-  ];
-
-  // News Auto-rotation engine
-  useEffect(() => {
-    if (!isNewsSliderPlaying) return;
-    const interval = setInterval(() => {
-      setArticleSliderIndex((prev) => (prev + 1) % articles.length);
-    }, 7000); // Cycles every 7 seconds for pleasant reading pace
-    return () => clearInterval(interval);
-  }, [isNewsSliderPlaying, articles.length]);
-
-  return (
-    <div className="min-h-screen bg-slate-50 selection:bg-red-550 selection:text-white flex flex-col font-sans pb-24 md:pb-8">
-
-      {/* Modern High-End Floating-Glass Header Section */}
-      <header className="sticky top-0 bg-white/90 backdrop-blur-md border-b border-slate-200/60 z-40 transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.03)] selection:bg-red-500">
-        {/* Sleek top ambient Spain colors line */}
-        <div className="h-1 w-full bg-gradient-to-r from-red-600 via-yellow-400 to-red-600 animate-pulse-slow shrink-0" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          
-          {/* Logo & Branding */}
-          <div className="flex items-center gap-3.5">
-            <div className="relative cursor-pointer shrink-0 group" onClick={() => setActiveSection("home")}>
-              <div className="absolute -inset-1.5 bg-gradient-to-r from-red-600 to-yellow-400 rounded-full opacity-30 group-hover:opacity-75 blur-xs transition-opacity duration-300" />
-              <img 
-                src={spainIranLogo} 
-                width="48"
-                height="48"
-                fetchPriority="high"
-                className="relative w-12 h-12 rounded-full border-2 border-white object-cover shadow-md group-hover:scale-105 transition-transform duration-300" 
-                alt="اسپانیانشین" 
-                referrerPolicy="no-referrer" 
-              />
-              <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center animate-bounce-slow" title="سیستم هوشمند انحصاری فعال">
+۱. حداقل درآمد ماهانه: معادل ۲۰۰٪ حداقل دستمزد ملی اسپانیا اس�        {/* --- SECTION 1: DASHBOARD (HOME) --- */}
+        {activeSection === "home" && (
+          <div className="space-y-9 animate-fade-in text-right">
+            
+            {/* Magazine and Community Articles Block ("نبض اسپانیا") */}
+            <section className="space-y-6 bg-gradient-to-b from-white to-slate-50/50 rounded-3xl border border-slate-200 p-6 md:p-8 shadow-md relative overflow-hidden transition-all duration-300"> right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center animate-bounce-slow" title="سیستم هوشمند انحصاری فعال">
                 <span className="w-1.5 h-1.5 bg-white rounded-full" />
               </span>
             </div>
@@ -531,6 +529,17 @@ export default function App() {
             >
               <Users className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "community" ? "text-blue-500 scale-110" : "text-slate-400"}`} />
               <span>تالار جامعه</span>
+            </button>
+            <button
+              onClick={() => setActiveSection("immigration")}
+              className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+                activeSection === "immigration" 
+                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-103" 
+                  : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
+              }`}
+            >
+              <Compass className={`w-3.5 h-3.5 transition-transform duration-300 ${activeSection === "immigration" ? "text-red-500 scale-110" : "text-slate-400"}`} />
+              <span>روش‌های مهاجرتی</span>
             </button>
             <button
               onClick={() => setActiveSection("tools")}
@@ -625,6 +634,17 @@ export default function App() {
           <span>جامعه مقیمان</span>
         </button>
         <button
+          onClick={() => setActiveSection("immigration")}
+          className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
+            activeSection === "immigration" 
+              ? "text-red-400 scale-110 drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]" 
+              : "text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Compass className="w-5 h-5" />
+          <span>روش‌های مهاجرتی</span>
+        </button>
+        <button
           onClick={() => setActiveSection("tools")}
           className={`flex flex-col items-center gap-1.5 text-[9px] font-black cursor-pointer transition-all duration-300 ${
             activeSection === "tools" 
@@ -648,100 +668,6 @@ export default function App() {
         </button>
       </div>
 
-      {/* HEADER TABS switcher for Larger desktop devices */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 hidden md:block">
-        <div className="bg-slate-900/95 border border-slate-800/80 p-2 rounded-3xl shadow-[0_20px_45px_-12px_rgba(15,23,42,0.25)] flex justify-around relative overflow-hidden backdrop-blur-xl">
-          {/* Subtle neon glowing horizontal strip reflecting Spanish colors */}
-          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-red-650 via-amber-500 to-red-650 opacity-90" />
-          
-          <button
-            onClick={() => setActiveSection("home")}
-            className={`flex-1 py-3.5 px-4 text-xs font-black rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer relative group ${
-              activeSection === "home" 
-                ? "bg-white text-slate-950 shadow-[0_8px_25px_-5px_rgba(255,255,255,0.2)] scale-[1.03] z-10" 
-                : "text-slate-400 hover:text-white hover:bg-white/5 active:scale-95"
-            }`}
-          >
-            <div className="relative">
-              <Home className={`w-4 h-4 transition-transform duration-300 group-hover:scale-115 ${activeSection === "home" ? "text-red-600" : "text-slate-400"}`} />
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-400 rounded-full" />
-            </div>
-            <span className="tracking-tight">داشبورد بومی (Home)</span>
-            {activeSection === "home" && (
-              <span className="absolute bottom-1 w-8 h-1 bg-red-650 rounded-full animate-fade-in" />
-            )}
-          </button>
-
-          <button
-            onClick={() => setActiveSection("services")}
-            className={`flex-1 py-3.5 px-4 text-xs font-black rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer relative group ${
-              activeSection === "services" 
-                ? "bg-white text-slate-950 shadow-[0_8px_25px_-5px_rgba(255,255,255,0.2)] scale-[1.03] z-10" 
-                : "text-slate-400 hover:text-white hover:bg-white/5 active:scale-95"
-            }`}
-          >
-            <div className="relative">
-              <Briefcase className={`w-4 h-4 transition-transform duration-300 group-hover:scale-115 ${activeSection === "services" ? "text-amber-500" : "text-slate-400"}`} />
-            </div>
-            <span className="tracking-tight">ویزای طلایی و خدمات اقامتی</span>
-            {activeSection === "services" && (
-              <span className="absolute bottom-1 w-8 h-1 bg-amber-500 rounded-full animate-fade-in" />
-            )}
-          </button>
-
-          <button
-            onClick={() => setActiveSection("community")}
-            className={`flex-1 py-3.5 px-4 text-xs font-black rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer relative group ${
-              activeSection === "community" 
-                ? "bg-white text-slate-950 shadow-[0_8px_25px_-5px_rgba(255,255,255,0.2)] scale-[1.03] z-10" 
-                : "text-slate-400 hover:text-white hover:bg-white/5 active:scale-95"
-            }`}
-          >
-            <div className="relative">
-              <Users className={`w-4 h-4 transition-transform duration-300 group-hover:scale-115 ${activeSection === "community" ? "text-blue-500" : "text-slate-400"}`} />
-            </div>
-            <span className="tracking-tight">باشگاه و تالار گفتگو جامعه</span>
-            {activeSection === "community" && (
-              <span className="absolute bottom-1 w-8 h-1 bg-blue-500 rounded-full animate-fade-in" />
-            )}
-          </button>
-
-          <button
-            onClick={() => setActiveSection("tools")}
-            className={`flex-1 py-3.5 px-4 text-xs font-black rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer relative group ${
-              activeSection === "tools" 
-                ? "bg-white text-slate-950 shadow-[0_8px_25px_-5px_rgba(255,255,255,0.2)] scale-[1.03] z-10" 
-                : "text-slate-400 hover:text-white hover:bg-white/5 active:scale-95"
-            }`}
-          >
-            <div className="relative">
-              <Wrench className={`w-4 h-4 transition-transform duration-300 group-hover:scale-115 ${activeSection === "tools" ? "text-violet-500" : "text-slate-400"}`} />
-            </div>
-            <span className="tracking-tight">ابزارهای مفید و دایرکتوری</span>
-            {activeSection === "tools" && (
-              <span className="absolute bottom-1 w-8 h-1 bg-violet-500 rounded-full animate-fade-in" />
-            )}
-          </button>
-
-          <button
-            onClick={() => setActiveSection("profile")}
-            className={`flex-1 py-3.5 px-4 text-xs font-black rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer relative group ${
-              activeSection === "profile" 
-                ? "bg-white text-slate-950 shadow-[0_8px_25px_-5px_rgba(255,255,255,0.2)] scale-[1.03] z-10" 
-                : "text-slate-400 hover:text-white hover:bg-white/5 active:scale-95"
-            }`}
-          >
-            <div className="relative">
-              <BookOpen className={`w-4 h-4 transition-transform duration-300 group-hover:scale-115 ${activeSection === "profile" ? "text-indigo-500" : "text-slate-400"}`} />
-            </div>
-            <span className="tracking-tight">فرهنگ، زبان و قوانین طلایی</span>
-            {activeSection === "profile" && (
-              <span className="absolute bottom-1 w-8 h-1 bg-indigo-500 rounded-full animate-fade-in" />
-            )}
-          </button>
-        </div>
-      </div>
 
       {/* Main Container Layout */}
       <main className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-9 w-full">
@@ -998,6 +924,125 @@ export default function App() {
 
             {/* سامانه هوشمند پیشنهاد مهاجرتی دیاکو مهاجر (Diako Mohajer) */}
             <ImmigrationAdvisorSystem onPointsAdded={(pts, reason) => addEspanaPoints(pts, reason)} />
+
+            {/* --- SECTION: ABOUT US & CONTACTS --- */}
+            <section id="about-and-contact-section" className="bg-white rounded-[2rem] border border-slate-200 p-6 md:p-8 shadow-xs relative overflow-hidden text-right space-y-6">
+              {/* Spanish Caramel Accent Line */}
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-l from-red-650 via-amber-400 to-red-650" />
+              
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div className="space-y-1">
+                  <h3 className="font-black text-slate-900 text-lg sm:text-xl flex items-center gap-2 justify-start">
+                    <span>🏢 درباره ما و راه‌های ارتباطی با اسپانیانشین</span>
+                  </h3>
+                  <p className="text-xs text-slate-500 font-extrabold">
+                    پورتال مستقل، مرجع رسمی راهنماهای تاییدشده و صنف ایرانیان مقیم اسپانیا
+                  </p>
+                </div>
+                <div className="flex gap-2 shrink-0">
+                  <span className="text-[10px] bg-red-50 text-red-700 border border-red-200 px-2.5 py-1 rounded-xl font-black">
+                    پشتیبانی ۲۴ ساعته برخط
+                  </span>
+                  <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-xl font-black">
+                    پاسخگویی سریع
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                {/* About Us Column */}
+                <div className="lg:col-span-7 space-y-4 flex flex-col justify-between">
+                  <div className="space-y-3.5">
+                    <h4 className="font-extrabold text-slate-800 text-sm flex items-center gap-1.5">
+                      <span className="text-amber-500">✨</span>
+                      <span>رسالت و اهداف پورتال مستقل اسپانیانشین</span>
+                    </h4>
+                    <p className="text-xs text-slate-600 leading-relaxed font-semibold">
+                      <strong>اسپانیانشین</strong>، دستیار هوشمند و پلتفرم مستقل خدمات، اقامت و همبستگی ایرانیان مقیم اسپانیا است. این پرتال با هدف ارائه خدمات نوین مهاجرتی، ردیابی آنلاین وضعیت کارت اقامت فیزیکی (NIE)، راهبری‌های قانونی و دقیق همسفران ایرانی، نرخ‌های لحظه‌ای ارز، محاسبات دقیق درصد مالیاتی اسپانیا و آموزش زبان اسپانیایی در جهت همبستگی هرچه بیشتر جامعه ایرانیان و فارسی‌زبانان عزیز در شبه‌جزیره ایبریا فعالیت می‌کند.
+                    </p>
+                    <p className="text-xs text-slate-600 leading-relaxed font-semibold">
+                      ما بر این باوریم که ارائه مستندات دقیق، دسترسی به اطلاعات معتبر بازار، و حمایت بی‌وقفه و همه‌جانبه از هموطنان مقیم، پایه‌گذار جامعه‌ای یکپارچه، امن و موفق در کشور زیبای اسپانیا خواهد بود.
+                    </p>
+                  </div>
+                  
+                  <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-50">
+                    <div className="p-3 bg-slate-50/70 rounded-2xl text-center space-y-1 hover:bg-slate-50 transition-colors">
+                      <span className="text-lg">⚖️</span>
+                      <span className="block text-[10px] font-black text-slate-800">مقررات تاییدشده</span>
+                    </div>
+                    <div className="p-3 bg-slate-50/70 rounded-2xl text-center space-y-1 hover:bg-slate-50 transition-colors">
+                      <span className="text-lg">🤝</span>
+                      <span className="block text-[10px] font-black text-slate-800">همبستگی صنفی</span>
+                    </div>
+                    <div className="p-3 bg-slate-50/70 rounded-2xl text-center space-y-1 hover:bg-slate-50 transition-colors">
+                      <span className="text-lg">🎯</span>
+                      <span className="block text-[10px] font-black text-slate-800">صحت داده‌ها</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Contacts & Support Channels Column */}
+                <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-slate-950 text-white rounded-[1.75rem] p-5 sm:p-6 flex flex-col justify-between border border-slate-850 relative overflow-hidden shadow-xs">
+                  {/* Glowing decorative ambient circle */}
+                  <div className="absolute -right-12 -bottom-12 w-32 h-32 bg-amber-500/10 rounded-full blur-xl pointer-events-none" />
+                  
+                  <div className="space-y-4 relative z-10">
+                    <div className="flex items-center gap-2 pb-3 border-b border-slate-800/80">
+                      <div className="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/20 flex items-center justify-center text-amber-400 text-sm">
+                        📞
+                      </div>
+                      <div>
+                        <h4 className="font-extrabold text-white text-xs">شماره‌های تماس پشتیبانی رسمی</h4>
+                        <p className="text-[9.5px] text-slate-400 font-semibold mt-0.5">ثبت سوالات، مشکلات فنی و وقت‌های اضطراری</p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between text-xs bg-white/[0.02] border border-white/5 p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors">
+                        <span className="text-slate-400 font-bold">تلفن ثابت ۱:</span>
+                        <a href="tel:02191693955" className="font-mono text-amber-400 font-extrabold hover:underline">02191693955</a>
+                      </div>
+                      <div className="flex items-center justify-between text-xs bg-white/[0.02] border border-white/5 p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors">
+                        <span className="text-slate-400 font-bold">تلفن ثابت ۲:</span>
+                        <a href="tel:02188073287" className="font-mono text-amber-400 font-extrabold hover:underline">02188073287</a>
+                      </div>
+                      <div className="flex items-center justify-between text-xs bg-white/[0.02] border border-white/5 p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors">
+                        <span className="text-slate-400 font-bold">تلفن ثابت ۳:</span>
+                        <a href="tel:02188095702" className="font-mono text-amber-400 font-extrabold hover:underline">02188095702</a>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2 pt-3 border-t border-slate-800/80">
+                      <span className="text-[10px] text-amber-400 block font-black mb-1">💬 پیام‌رسان‌ها و شبکه‌های اجتماعی:</span>
+                      
+                      <div className="grid grid-cols-1 gap-2 text-xs">
+                        <a href="https://instagram.com/spaina.neshin" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between bg-white/[0.02] border border-white/5 p-2.5 rounded-xl hover:bg-white/[0.05] transition-all group">
+                          <span className="flex items-center gap-1.5 font-bold text-slate-300">
+                            <span className="text-pink-500 text-sm">📸</span>
+                            <span>اینستاگرام رسمی:</span>
+                          </span>
+                          <span className="font-mono text-amber-400 font-black group-hover:underline">@spaina.neshin</span>
+                        </a>
+                        <a href="https://wa.me/989306229790" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between bg-white/[0.02] border border-white/5 p-2.5 rounded-xl hover:bg-white/[0.05] transition-all group">
+                          <span className="flex items-center gap-1.5 font-bold text-slate-300">
+                            <span className="text-emerald-500 text-sm">💬</span>
+                            <span>واتساپ (ایران):</span>
+                          </span>
+                          <span className="font-mono text-white font-black group-hover:underline">09306229790</span>
+                        </a>
+                        <a href="https://wa.me/436889763256" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between bg-white/[0.02] border border-white/5 p-2.5 rounded-xl hover:bg-white/[0.05] transition-all group">
+                          <span className="flex items-center gap-1.5 font-bold text-slate-300">
+                            <span className="text-emerald-500 text-sm">💬</span>
+                            <span>واتساپ (اروپا):</span>
+                          </span>
+                          <span className="font-mono text-white font-black group-hover:underline">+436889763256</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
           </div>
         )}
 
@@ -1005,21 +1050,6 @@ export default function App() {
         {activeSection === "services" && (
           <div className="space-y-9 animate-fade-in text-right">
             
-            {/* Google Workspace and Firebase Integration Suite */}
-            <WorkspaceIntegrationHub onPointsAdded={(pts, reason) => addEspanaPoints(pts, reason)} />
-            
-            {/* Google Calendar official Integration (Events sync & triggers) */}
-            <GoogleCalendarSync />
-
-            {/* AI Admin Interview Simulator & Official dictionary */}
-            <AILegalNavigator />
-
-            {/* Paper form OCR scanner & document archive expiry tracker */}
-            <DigitalPaperworkWizard />
-
-            {/* Interactive Cita Previa Tracker + Vault + Resume maker */}
-            <AdvToolsSuite />
-
             {/* Portal Immigration and Visa Suite Checklist */}
             <ImmigrationSuite
               onChecklistInteract={() => addEspanaPoints(10, "بروزرسانی مدارک تیک‌خورده ویزا")}
@@ -1139,6 +1169,132 @@ export default function App() {
                 ))}
               </div>
             </section>
+
+            {/* --- SECTION: ABOUT US & CONTACTS --- */}
+            <section id="profile-about-and-contact-section" className="bg-white rounded-[2rem] border border-slate-200 p-6 md:p-8 shadow-xs relative overflow-hidden text-right space-y-6">
+              {/* Spanish Caramel Accent Line */}
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-l from-red-650 via-amber-400 to-red-650" />
+              
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div className="space-y-1">
+                  <h3 className="font-black text-slate-900 text-lg sm:text-xl flex items-center gap-2 justify-start">
+                    <span>🏢 درباره ما و راه‌های ارتباطی با اسپانیانشین</span>
+                  </h3>
+                  <p className="text-xs text-slate-500 font-extrabold">
+                    پورتال مستقل، مرجع رسمی راهنماهای تاییدشده و صنف ایرانیان مقیم اسپانیا
+                  </p>
+                </div>
+                <div className="flex gap-2 shrink-0">
+                  <span className="text-[10px] bg-red-50 text-red-700 border border-red-200 px-2.5 py-1 rounded-xl font-black">
+                    پشتیبانی ۲۴ ساعته برخط
+                  </span>
+                  <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-xl font-black">
+                    پاسخگویی سریع
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                {/* About Us Column */}
+                <div className="lg:col-span-7 space-y-4 flex flex-col justify-between">
+                  <div className="space-y-3.5">
+                    <h4 className="font-extrabold text-slate-800 text-sm flex items-center gap-1.5">
+                      <span className="text-amber-500">✨</span>
+                      <span>رسالت و اهداف پورتال مستقل اسپانیانشین</span>
+                    </h4>
+                    <p className="text-xs text-slate-600 leading-relaxed font-semibold">
+                      <strong>اسپانیانشین</strong>، دستیار هوشمند و پلتفرم مستقل خدمات، اقامت و همبستگی ایرانیان مقیم اسپانیا است. این پرتال با هدف ارائه خدمات نوین مهاجرتی، ردیابی آنلاین وضعیت کارت اقامت فیزیکی (NIE)، راهبری‌های قانونی و دقیق همسفران ایرانی، نرخ‌های لحظه‌ای ارز، محاسبات دقیق درصد مالیاتی اسپانیا و آموزش زبان اسپانیایی در جهت همبستگی هرچه بیشتر جامعه ایرانیان و فارسی‌زبانان عزیز در شبه‌جزیره ایبریا فعالیت می‌کند.
+                    </p>
+                    <p className="text-xs text-slate-600 leading-relaxed font-semibold">
+                      ما بر این باوریم که ارائه مستندات دقیق، دسترسی به اطلاعات معتبر بازار، و حمایت بی‌وقفه و همه‌جانبه از هموطنان مقیم، پایه‌گذار جامعه‌ای یکپارچه، امن و موفق در کشور زیبای اسپانیا خواهد بود.
+                    </p>
+                  </div>
+                  
+                  <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-50">
+                    <div className="p-3 bg-slate-50/70 rounded-2xl text-center space-y-1 hover:bg-slate-50 transition-colors">
+                      <span className="text-lg">⚖️</span>
+                      <span className="block text-[10px] font-black text-slate-800">مقررات تاییدشده</span>
+                    </div>
+                    <div className="p-3 bg-slate-50/70 rounded-2xl text-center space-y-1 hover:bg-slate-50 transition-colors">
+                      <span className="text-lg">🤝</span>
+                      <span className="block text-[10px] font-black text-slate-800">همبستگی صنفی</span>
+                    </div>
+                    <div className="p-3 bg-slate-50/70 rounded-2xl text-center space-y-1 hover:bg-slate-50 transition-colors">
+                      <span className="text-lg">🎯</span>
+                      <span className="block text-[10px] font-black text-slate-800">صحت داده‌ها</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Contacts & Support Channels Column */}
+                <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-slate-950 text-white rounded-[1.75rem] p-5 sm:p-6 flex flex-col justify-between border border-slate-850 relative overflow-hidden shadow-xs">
+                  {/* Glowing decorative ambient circle */}
+                  <div className="absolute -right-12 -bottom-12 w-32 h-32 bg-amber-500/10 rounded-full blur-xl pointer-events-none" />
+                  
+                  <div className="space-y-4 relative z-10">
+                    <div className="flex items-center gap-2 pb-3 border-b border-slate-800/80">
+                      <div className="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/20 flex items-center justify-center text-amber-400 text-sm">
+                        📞
+                      </div>
+                      <div>
+                        <h4 className="font-extrabold text-white text-xs">شماره‌های تماس پشتیبانی رسمی</h4>
+                        <p className="text-[9.5px] text-slate-400 font-semibold mt-0.5">ثبت سوالات، مشکلات فنی و وقت‌های اضطراری</p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between text-xs bg-white/[0.02] border border-white/5 p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors">
+                        <span className="text-slate-400 font-bold">تلفن ثابت ۱:</span>
+                        <a href="tel:02191693955" className="font-mono text-amber-400 font-extrabold hover:underline">02191693955</a>
+                      </div>
+                      <div className="flex items-center justify-between text-xs bg-white/[0.02] border border-white/5 p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors">
+                        <span className="text-slate-400 font-bold">تلفن ثابت ۲:</span>
+                        <a href="tel:02188073287" className="font-mono text-amber-400 font-extrabold hover:underline">02188073287</a>
+                      </div>
+                      <div className="flex items-center justify-between text-xs bg-white/[0.02] border border-white/5 p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors">
+                        <span className="text-slate-400 font-bold">تلفن ثابت ۳:</span>
+                        <a href="tel:02188095702" className="font-mono text-amber-400 font-extrabold hover:underline">02188095702</a>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2 pt-3 border-t border-slate-800/80">
+                      <span className="text-[10px] text-amber-400 block font-black mb-1">💬 پیام‌رسان‌ها و شبکه‌های اجتماعی:</span>
+                      
+                      <div className="grid grid-cols-1 gap-2 text-xs">
+                        <a href="https://instagram.com/spaina.neshin" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between bg-white/[0.02] border border-white/5 p-2.5 rounded-xl hover:bg-white/[0.05] transition-all group">
+                          <span className="flex items-center gap-1.5 font-bold text-slate-300">
+                            <span className="text-pink-500 text-sm">📸</span>
+                            <span>اینستاگرام رسمی:</span>
+                          </span>
+                          <span className="font-mono text-amber-400 font-black group-hover:underline">@spaina.neshin</span>
+                        </a>
+                        <a href="https://wa.me/989306229790" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between bg-white/[0.02] border border-white/5 p-2.5 rounded-xl hover:bg-white/[0.05] transition-all group">
+                          <span className="flex items-center gap-1.5 font-bold text-slate-300">
+                            <span className="text-emerald-500 text-sm">💬</span>
+                            <span>واتساپ (ایران):</span>
+                          </span>
+                          <span className="font-mono text-white font-black group-hover:underline">09306229790</span>
+                        </a>
+                        <a href="https://wa.me/436889763256" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between bg-white/[0.02] border border-white/5 p-2.5 rounded-xl hover:bg-white/[0.05] transition-all group">
+                          <span className="flex items-center gap-1.5 font-bold text-slate-300">
+                            <span className="text-emerald-500 text-sm">💬</span>
+                            <span>واتساپ (اروپا):</span>
+                          </span>
+                          <span className="font-mono text-white font-black group-hover:underline">+436889763256</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* --- SECTION 6: IMMIGRATION METHODS (روش‌های مهاجرتی) --- */}
+        {activeSection === "immigration" && (
+          <div className="space-y-9 animate-fade-in text-right">
+            <ImmigrationMethods />
           </div>
         )}
 
@@ -1222,7 +1378,7 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 pb-12 border-b border-slate-850">
             
             {/* Branding Column */}
-            <div className="col-span-12 lg:col-span-5 flex flex-col space-y-4 text-right">
+            <div className="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col space-y-4 text-right">
               <div className="flex items-center gap-4">
                 <img 
                   src={spainIranLogo} 
@@ -1239,22 +1395,118 @@ export default function App() {
                   </span>
                 </div>
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed font-semibold max-w-md">
+              <p className="text-xs text-slate-400 leading-relaxed font-semibold">
                 مرجع ردیابی آنلاین پرونده‌های قانونی، محاسبات دقیق مالیاتی، آکادمی تخصصی بقای زبان بومی و اشتراک‌گذاری ایمن تجارب دست‌اول زندگی در شبه‌جزیره ایبریا برای مهاجران و هموطنان گرامی.
               </p>
-              <div className="flex flex-wrap gap-2 pt-2 justify-start md:justify-end lg:justify-start">
+              <div className="flex flex-wrap gap-2 pt-2 justify-start lg:justify-start">
                 <span className="inline-flex items-center gap-1.5 text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-full font-black">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
                   قوانین تایید شده ۲۰۲۶
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[10px] bg-red-500/10 text-red-00 border border-red-500/20 px-2.5 py-1 rounded-full font-black">
+                <span className="inline-flex items-center gap-1.5 text-[10px] bg-red-500/10 text-red-200 border border-red-500/20 px-2.5 py-1 rounded-full font-black">
                   مستقل و کاملاً صنفی
                 </span>
               </div>
             </div>
 
+            {/* Contact & Social Networks Column */}
+            <div className="col-span-12 md:col-span-6 lg:col-span-3 flex flex-col text-right">
+              <h5 className="font-extrabold text-sm text-slate-100 mb-4 flex items-center justify-start gap-2">
+                <span className="p-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-500">
+                  <PhoneCall className="w-3.5 h-3.5 animate-pulse" />
+                </span>
+                <span>ارتباط با ما و پشتیبانی</span>
+              </h5>
+              
+              <div className="space-y-4 text-xs font-semibold">
+                {/* Landline Section */}
+                <div className="space-y-2 bg-white/[0.01] border border-slate-800/60 p-3.5 rounded-2xl">
+                  <span className="text-[10px] text-amber-500 block font-black mb-1.5 flex items-center gap-1">
+                    <span>📞</span>
+                    <span>تلفن‌های ثابت دفتر ایران:</span>
+                  </span>
+                  
+                  <div className="flex flex-col gap-1.5 font-mono text-slate-300">
+                    <a 
+                      href="tel:02191693955" 
+                      className="flex items-center justify-between bg-slate-950/50 border border-slate-850 hover:border-amber-500/30 hover:bg-slate-900/80 px-2.5 py-1.5 rounded-xl transition-all duration-300 group"
+                    >
+                      <span className="text-[9.5px] text-slate-500 font-bold group-hover:text-amber-400 transition-colors">تلفن ثابت ۱</span>
+                      <span className="hover:text-amber-400 transition-colors text-amber-400 font-extrabold">02191693955</span>
+                    </a>
+                    <a 
+                      href="tel:02188073287" 
+                      className="flex items-center justify-between bg-slate-950/50 border border-slate-850 hover:border-amber-500/30 hover:bg-slate-900/80 px-2.5 py-1.5 rounded-xl transition-all duration-300 group"
+                    >
+                      <span className="text-[9.5px] text-slate-500 font-bold group-hover:text-amber-400 transition-colors">تلفن ثابت ۲</span>
+                      <span className="hover:text-amber-400 transition-colors text-amber-400 font-extrabold">02188073287</span>
+                    </a>
+                    <a 
+                      href="tel:02188095702" 
+                      className="flex items-center justify-between bg-slate-950/50 border border-slate-850 hover:border-amber-500/30 hover:bg-slate-900/80 px-2.5 py-1.5 rounded-xl transition-all duration-300 group"
+                    >
+                      <span className="text-[9.5px] text-slate-500 font-bold group-hover:text-amber-400 transition-colors">تلفن ثابت ۳</span>
+                      <span className="hover:text-amber-400 transition-colors text-amber-400 font-extrabold">02188095702</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Social Networks & Messaging Section */}
+                <div className="space-y-2 bg-white/[0.01] border border-slate-800/60 p-3.5 rounded-2xl">
+                  <span className="text-[10px] text-amber-500 block font-black mb-1.5 flex items-center gap-1">
+                    <span>💬</span>
+                    <span>شبکه‌های اجتماعی و پیام‌رسان‌ها:</span>
+                  </span>
+                  
+                  <div className="space-y-1.5">
+                    {/* Instagram */}
+                    <a 
+                      href="https://instagram.com/spaina.neshin" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="flex items-center justify-between bg-slate-950/50 border border-slate-850 hover:border-pink-500/30 hover:bg-gradient-to-r hover:from-purple-900/20 hover:to-pink-900/20 p-2.5 rounded-xl transition-all duration-300 group"
+                    >
+                      <span className="flex items-center gap-1.5 text-slate-300 font-bold">
+                        <span className="text-pink-500 text-sm group-hover:scale-110 transition-transform">📸</span>
+                        <span>اینستاگرام:</span>
+                      </span>
+                      <span className="font-mono text-amber-400 font-bold group-hover:underline">@spaina.neshin</span>
+                    </a>
+
+                    {/* WhatsApp Iran */}
+                    <a 
+                      href="https://wa.me/989306229790" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="flex items-center justify-between bg-slate-950/50 border border-slate-850 hover:border-emerald-500/30 hover:bg-emerald-950/10 p-2.5 rounded-xl transition-all duration-300 group"
+                    >
+                      <span className="flex items-center gap-1.5 text-slate-300 font-bold">
+                        <span className="text-emerald-500 text-sm group-hover:scale-110 transition-transform">💬</span>
+                        <span>واتساپ (ایران):</span>
+                      </span>
+                      <span className="font-mono text-amber-400 font-bold group-hover:underline">09306229790</span>
+                    </a>
+
+                    {/* WhatsApp Europe */}
+                    <a 
+                      href="https://wa.me/436889763256" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="flex items-center justify-between bg-slate-950/50 border border-slate-850 hover:border-emerald-500/30 hover:bg-emerald-950/10 p-2.5 rounded-xl transition-all duration-300 group"
+                    >
+                      <span className="flex items-center gap-1.5 text-slate-300 font-bold">
+                        <span className="text-emerald-500 text-sm group-hover:scale-110 transition-transform">💬</span>
+                        <span>واتساپ (اروپا):</span>
+                      </span>
+                      <span className="font-mono text-amber-400 font-bold group-hover:underline">+436889763256</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* Live Dual Capitals Time Widget */}
-            <div className="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col text-right">
+            <div className="col-span-12 md:col-span-6 lg:col-span-3 flex flex-col text-right">
               <h5 className="font-extrabold text-sm text-slate-100 mb-4 flex items-center justify-start md:justify-end lg:justify-start gap-2">
                 <Globe className="w-4 h-4 text-amber-500 animate-spin-slow" />
                 <span>ساعت زنده پایتخت‌ها (نبض زمانی)</span>
@@ -1290,7 +1542,7 @@ export default function App() {
             </div>
 
             {/* Quick Navigation Sections */}
-            <div className="col-span-12 md:col-span-6 lg:col-span-3 flex flex-col text-right">
+            <div className="col-span-12 md:col-span-6 lg:col-span-2 flex flex-col text-right">
               <h5 className="font-extrabold text-sm text-slate-100 mb-4">
                 ابزارهای کلیدی پرتال
               </h5>
@@ -1337,6 +1589,65 @@ export default function App() {
               </div>
             </div>
 
+          </div>
+
+          {/* Newsletter Subscription Section */}
+          <div className="mt-12 pt-10 border-t border-slate-850">
+            <div className="bg-white/[0.02] border border-slate-800/60 rounded-[2rem] p-6 sm:p-8 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-6">
+              {/* Decorative Glow */}
+              <div className="absolute -left-12 -bottom-12 w-48 h-48 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
+              
+              <div className="text-right space-y-2 max-w-2xl">
+                <div className="flex items-center gap-2.5 justify-start">
+                  <span className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 text-sm">
+                    📬
+                  </span>
+                  <h4 className="font-extrabold text-white text-base sm:text-lg">
+                    اشتراک در خبرنامه مهاجرتی و رویدادهای اسپانیانشین
+                  </h4>
+                </div>
+                <p className="text-xs text-slate-400 leading-relaxed font-semibold">
+                  تحولات و تغییرات قوانین مهاجرتی، تمدید اقامت‌های اسپانیا، زمان‌بندی نوبت‌های سفارت و رویدادهای اجتماعی جامعه فارسی‌زبان را هفتگی در پست الکترونیکی خود دریافت کنید.
+                </p>
+              </div>
+
+              {/* Input Form Column */}
+              <div className="w-full lg:w-auto shrink-0 min-w-[280px] sm:min-w-[420px]">
+                {newsletterStatus === "success" ? (
+                  <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-2xl text-xs font-bold leading-relaxed text-right animate-fade-in">
+                    {newsletterMessage}
+                  </div>
+                ) : (
+                  <form onSubmit={handleNewsletterSubmit} className="space-y-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <button
+                        type="submit"
+                        disabled={newsletterStatus === "submitting"}
+                        className="bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-black text-xs px-6 py-3.5 rounded-xl transition-all duration-300 active:scale-95 cursor-pointer shadow-md disabled:opacity-50 shrink-0 w-full sm:w-auto"
+                      >
+                        {newsletterStatus === "submitting" ? "در حال عضویت..." : "عضویت در خبرنامه"}
+                      </button>
+                      <input
+                        type="email"
+                        required
+                        value={newsletterEmail}
+                        onChange={(e) => {
+                          setNewsletterEmail(e.target.value);
+                          if (newsletterStatus === "error") setNewsletterStatus("idle");
+                        }}
+                        placeholder="نشانی ایمیل شما (مثلاً: custom@example.com)"
+                        className="flex-grow bg-[#0c1222] border border-slate-850/80 hover:border-slate-800 focus:border-amber-500/50 rounded-xl px-4 py-3.5 text-xs text-white placeholder:text-slate-500 text-left font-mono focus:outline-none transition-all focus:ring-2 focus:ring-amber-500/20"
+                      />
+                    </div>
+                    {newsletterStatus === "error" && (
+                      <p className="text-[11px] text-rose-400 font-bold text-right mr-1">
+                        ⚠️ {newsletterMessage}
+                      </p>
+                    )}
+                  </form>
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Bottom Bar containing legal text, support link, heart badge, and top anchor */}
