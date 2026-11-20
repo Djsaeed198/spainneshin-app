@@ -3,6 +3,8 @@ import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
+import { db } from './src/db/index.ts';
+import { exchangeRateHistory, newsletterSubscribers } from './src/db/schema.ts';
 
 dotenv.config();
 
@@ -31,20 +33,70 @@ function getGenAI() {
   return aiClient;
 }
 
+// Database Query Layer Helpers (Robust 2-Layer Error Handling)
+async function logExchangeRate(toman: number, rials: number) {
+  try {
+    await db.insert(exchangeRateHistory).values({
+      rateInToman: toman,
+      rateInRials: rials,
+    });
+  } catch (error) {
+    console.error("Database query failed in logExchangeRate:", error);
+    throw new Error("Unable to log exchange rate to database.", { cause: error });
+  }
+}
+
+async function subscribeNewsletter(email: string) {
+  try {
+    await db.insert(newsletterSubscribers)
+      .values({ email, status: 'subscribed' })
+      .onConflictDoUpdate({
+        target: newsletterSubscribers.email,
+        set: { status: 'subscribed' }
+      });
+  } catch (error) {
+    console.error("Database query failed in subscribeNewsletter:", error);
+    throw new Error("Unable to subscribe email in database.", { cause: error });
+  }
+}
+
 // 1. API: Exchange Rate Converter (Euro to IRR - simulated live updates)
-app.get("/api/exchange-rate", (req, res) => {
+app.get("/api/exchange-rate", async (req, res) => {
   const baseRate = 67500; // Average Euro to Toman (67,500 Toman per Euro)
   // Add a slight realistic daily fluctuation
   const minuteSeed = new Date().getMinutes();
   const fluctuation = Math.sin(minuteSeed) * 250;
   const currentRate = Math.round(baseRate + fluctuation);
   
+  // Router Layer: Log rate to database with error isolation
+  try {
+    await logExchangeRate(currentRate, currentRate * 10);
+  } catch (err) {
+    console.warn("Database rate logging skipped due to error:", err);
+  }
+
   res.json({
     rateInToman: currentRate,
     rateInRials: currentRate * 10,
     lastUpdated: new Date().toISOString(),
     formattedRate: currentRate.toLocaleString('fa-IR')
   });
+});
+
+// 1b. API: Newsletter Subscribe (Real persistent Cloud SQL integration)
+app.post("/api/newsletter-subscribe", async (req, res) => {
+  const { email } = req.body;
+  if (!email || typeof email !== 'string' || !email.includes('@')) {
+    return res.status(400).json({ error: "لطفاً یک نشانی ایمیل معتبر وارد کنید." });
+  }
+
+  try {
+    await subscribeNewsletter(email);
+    res.json({ success: true });
+  } catch (error: any) {
+    console.error("Router layer error in newsletter-subscribe:", error);
+    res.status(500).json({ error: "خطایی در پایگاه داده رخ داد. لطفاً بعداً تلاش کنید." });
+  }
 });
 
 // 2. API: Autonomous Tax Calculator Info

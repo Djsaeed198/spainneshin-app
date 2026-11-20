@@ -52,7 +52,11 @@ interface VisaMethod {
   suitabilityScoreChecklist: string[];
 }
 
-export default function ImmigrationMethods() {
+interface ImmigrationMethodsProps {
+  onOpenNomadPortal?: () => void;
+}
+
+export default function ImmigrationMethods({ onOpenNomadPortal }: ImmigrationMethodsProps = {}) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
@@ -314,19 +318,19 @@ export default function ImmigrationMethods() {
       tagline: "مخصوص متخصصان، فریلنسرها و کارمندانی که از راه دور برای شرکت‌های خارجی کار می‌کنند.",
       category: "nomad",
       imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&auto=format&fit=crop&q=80",
-      monthlyIncomeRequired: 2640,
+      monthlyIncomeRequired: 2849,
       capitalRequired: 0,
       canWork: true,
-      processingTime: "۱ تا ۳ ماه",
+      processingTime: "۱ تا ۳ ماه (۲ تا ۲.۵ ماه میانگین)",
       highlights: [
         "امکان کار و درآمد ارزی قانونی همزمان با زندگی در اسپانیا",
         "امکان اقدام مستقیم و سریع از داخل خاک اسپانیا با ویزای توریستی",
         "صدور کارت اقامت ۳ ساله از همان ابتدا (در صورت ثبت در خاک)",
-        "برخورداری از نرخ‌های ویژه کاهش مالیاتی (Bekham Law)"
+        "برخورداری از نرخ‌های ویژه کاهش مالیاتی (قانون بکهام / ۲۴٪ ثابت)"
       ],
       requirements: [
-        "اثبات درآمد ماهانه حداقل ۲۰۰٪ دستمزد ملی اسپانیا (SMI) که در سال ۲۰۲۶ معادل حدود ۲,۶۴۰ یورو برای متقاضی اصلی است.",
-        "اثبات همکاری مستمر با شرکت‌های خارج از اسپانیا با حداقل ۱ سال سابقه کاری مستند.",
+        "اثبات درآمد ماهانه حداقل ۲۰۰٪ دستمزد ملی اسپانیا (SMI) که در سال ۲۰۲۶ معادل ۲,۸۴۹ یورو برای متقاضی اصلی است (بر مبنای SMI سالانه ۱۷,۰۹۴ یورو).",
+        "اثبات همکاری مستمر با شرکت‌های خارج از اسپانیا با حداقل ۳ ماه سابقه کاری مستند و ثبت شرکت کارفرما بیش از ۱ سال پیش.",
         "ارائه رضایت‌نامه رسمی کارفرما یا قراردادهای معتبر فریلنسری که صراحتاً اجازه کار از راه دور در خاک اسپانیا را قید کند.",
         "داشتن مدرک تحصیلی لیسانس به بالا مرتبط با رشته یا اثبات حداقل ۳ سال تجربه کاری در حوزه مورد نظر."
       ],
@@ -1059,6 +1063,30 @@ export default function ImmigrationMethods() {
                         <span>چاپ و ذخیره فیش</span>
                       </button>
                     </div>
+
+                    {/* Digital Nomad Dedicated Portal Banner */}
+                    {visa.id === "nomad" && onOpenNomadPortal && (
+                      <div className="bg-gradient-to-r from-indigo-900 via-slate-900 to-purple-950 text-white rounded-2xl p-5 border border-indigo-500/30 shadow-md flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div className="space-y-1 text-right">
+                          <span className="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-md inline-block">
+                            سامانه اختصاصی پرونده نومد ۲۰۲۶ (Your Case)
+                          </span>
+                          <h5 className="font-black text-sm md:text-base text-white">
+                            پرتال هوشمند پیگیری پرونده، چک‌لیست ۲۴ سند و ارتباط با کارشناسان ارشد اسپانیایی
+                          </h5>
+                          <p className="text-xs text-slate-300 font-medium">
+                            راهنمای تعاملی ۱۱ مرحله‌ای، محاسبه‌گر دقیق درآمد خانواده (€2,849 متقاضی / €1,068 همسر)، تکمیل خودکار فرم‌های MI-T و رزرو مشاوره مستقیم.
+                          </p>
+                        </div>
+                        <button
+                          onClick={onOpenNomadPortal}
+                          className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-5 py-3 rounded-xl shadow-lg transition-all active:scale-95 shrink-0 flex items-center gap-2 cursor-pointer"
+                        >
+                          <span>ورود به پرتال پرونده نومد (Migrun Style)</span>
+                          <ArrowRight className="w-4 h-4 -scale-x-100" />
+                        </button>
+                      </div>
+                    )}
 
                     {/* Live Suitability Self-Checklist Tool */}
                     <div className="bg-white rounded-2xl border border-slate-200/65 p-4 md:p-5 shadow-tiny space-y-4">
