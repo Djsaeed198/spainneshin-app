@@ -2010,13 +2010,13 @@ Sincerely,
 
                 <div className="mt-4 pt-3 border-t border-slate-150 flex items-center justify-between text-[10px] text-slate-400 font-bold">
                   <span>فرمت: PDF رسمی</span>
-                  <a
-                    href="#"
-                    onClick={(e) => { e.preventDefault(); alert(`شبیه‌سازی دانلود فرم ${form.num} با موفقیت در فولدر Downloads سیستم شما ثبت شد ✅`); }}
-                    className="text-red-650 hover:text-red-850 font-extrabold flex items-center gap-0.5"
+                  <button
+                    type="button"
+                    onClick={() => { alert(`شبیه‌سازی دانلود فرم ${form.num} با موفقیت در فولدر Downloads سیستم شما ثبت شد ✅`); }}
+                    className="text-red-650 hover:text-red-850 font-extrabold flex items-center gap-0.5 cursor-pointer"
                   >
                     <FolderDown className="w-3.5 h-3.5" /> دانلود فرم
-                  </a>
+                  </button>
                 </div>
               </div>
             ))}

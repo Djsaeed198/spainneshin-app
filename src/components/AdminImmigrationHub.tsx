@@ -38,6 +38,9 @@ import {
   RefreshCw,
   Download,
   QrCode,
+  X,
+  FileDown,
+  Info,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -104,6 +107,26 @@ export default function AdminImmigrationHub({
   // Jurado
   const [juradoSearch, setJuradoSearch] = useState("");
   const [selectedLanguagePair, setSelectedLanguagePair] = useState("fa_es");
+
+  // Modal فرم‌های PDF
+  const [isFormsModalOpen, setIsFormsModalOpen] = useState(false);
+  const [activeFormId, setActiveFormId] = useState<
+    "ex15" | "ex17" | "m790" | "ex00"
+  >("ex15");
+
+  const openFormsModal = (formId: "ex15" | "ex17" | "m790" | "ex00" = "ex15") => {
+    setActiveFormId(formId);
+    setIsFormsModalOpen(true);
+    onPointsAdded?.(10, `بررسی راهنمای فارسی و دانلود نمونه فرم ${formId.toUpperCase()}`);
+  };
+
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsFormsModalOpen(false);
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, []);
 
   useEffect(() => {
     setAnimateKey((k) => k + 1);
@@ -233,6 +256,181 @@ export default function AdminImmigrationHub({
     { id: "asylum", label: "پناهندگی و حقوقی (Asilo)", icon: ShieldCheck },
   ];
 
+  /* ------------------------- بانک فرم‌های PDF و راهنمای فارسی ------------------------- */
+  const officialForms: Record<
+    "ex15" | "ex17" | "m790" | "ex00",
+    {
+      id: "ex15" | "ex17" | "m790" | "ex00";
+      code: string;
+      badge: string;
+      titleFa: string;
+      titleEs: string;
+      fee: string;
+      pdfUrl: string;
+      downloadName: string;
+      officialUrl: string;
+      whenToUse: string;
+      goldenTip: string;
+      sections: { section: string; fields: { es: string; fa: string }[] }[];
+      attachments: string[];
+    }
+  > = {
+    ex15: {
+      id: "ex15",
+      code: "EX-15",
+      badge: "شماره NIE و گواهی اقامت",
+      titleFa: "فرم درخواست اختصاص شماره NIE و گواهی‌های اقامت",
+      titleEs: "Solicitud de Número de Identidad de Extranjero (NIE) y Certificados",
+      fee: "۹.۸۴ یورو (کد ۷۹۰-۰۱۲)",
+      pdfUrl: "/forms/EX-15-Sample.pdf",
+      downloadName: "EX-15-Sample-Espanyaneshin.pdf",
+      officialUrl: "https://www.inclusion.gob.es/web/migraciones/modelos-generales",
+      whenToUse:
+        "برای دریافت اولین شماره مالیاتی/شناسایی NIE جهت افتتاح حساب بانکی، خرید ملک، ثبت شرکت یا امضای اسناد محضری پیش از اخذ اقامت دائم.",
+      goldenTip:
+        "در بخش ۴ حتماً یکی از گزینه‌های دلیل اقتصادی (Económicos)، حرفه‌ای (Profesionales) یا اجتماعی (Sociales) را تیک بزنید و توضیح کوتاهی به اسپانیایی بنویسید.",
+      sections: [
+        {
+          section: "بخش ۱: اطلاعات هویتی متقاضی (Datos del extranjero/a)",
+          fields: [
+            { es: "PASAPORTE / N.I.E.", fa: "شماره پاسپورت معتبر خود را دقیق با حروف بزرگ بنویسید (بخش NIE را خالی بگذارید)." },
+            { es: "1er Apellido / Nombre", fa: "نام خانوادگی و نام کوچک دقیقاً مطابق صفحه اول پاسپورت و بدون خط تیره اضافه." },
+            { es: "Domicilio en España", fa: "نشانی محل سکونت موقت یا هتل/آپارتمان در اسپانیا به‌همراه کد پستی ۵ رقمی (C.P.)." },
+          ],
+        },
+        {
+          section: "بخش ۳ و ۴: اعلان و موضوع درخواست (Notificaciones y Tipo)",
+          fields: [
+            { es: "CONSIENTO comunicaciones electrónicas", fa: "تیک بزنید تا ابلاغیه‌ها سریع‌تر از طریق ایمیل یا پنل Sede ارسال شوند." },
+            { es: "Número de Identidad de Extranjero (NIE)", fa: "مربع مربوط به NIE را علامت بزنید و در کادر Motivo دلیل را 'Apertura de cuenta bancaria' یا 'Compra de inmueble' قید کنید." },
+            { es: "Situación en España", fa: "اگر با ویزای توریستی شینگن در اسپانیا هستید گزینه Estancia را انتخاب کنید." },
+          ],
+        },
+      ],
+      attachments: [
+        "۲ نسخه چاپ‌شده و امضاشده از فرم EX-15",
+        "اصل پاسپورت + کپی تمام صفحات دارای مهر ورود یا ویزا",
+        "فیش پرداختی Tasa 790-012 به مبلغ ۹.۸۴ یورو",
+        "مدرک اثبات نیاز به NIE (مثلاً پیش‌قرارداد خرید، نامه بانک یا نوتاریو)",
+      ],
+    },
+    ex17: {
+      id: "ex17",
+      code: "EX-17",
+      badge: "کارت فیزیکی TIE و انگشت‌نگاری",
+      titleFa: "فرم درخواست صدور یا تمدید کارت اقامت فیزیکی (TIE)",
+      titleEs: "Solicitud de Tarjeta de Identidad de Extranjero (TIE)",
+      fee: "۱۶.۰۸ € اولیه / ۱۹.۳۰ € تمدید",
+      pdfUrl: "/forms/EX-17-Sample.pdf",
+      downloadName: "EX-17-Sample-Espanyaneshin.pdf",
+      officialUrl: "https://www.inclusion.gob.es/web/migraciones/modelos-generales",
+      whenToUse:
+        "برای نوبت انگشت‌نگاری (Toma de Huellas) در ایستگاه پلیس ملی پس از دریافت ویزای تایپ D یا تائیدیه اقامت (Resolución Favorable) و همچنین هنگام تمدید کارت.",
+      goldenTip:
+        "نام پدر و مادر (Nombre del Padre / Madre) را در بخش ۱ حتماً با حروف انگلیسی پاسپورت تکمیل کنید؛ در روز انگشت‌نگاری نباید فرم را پیش از حضور مامور امضا کرده باشید یا ۱ نسخه بدون امضا همراه ببرید.",
+      sections: [
+        {
+          section: "بخش ۱: مشخصات فردی و نشانی (Datos del extranjero/a)",
+          fields: [
+            { es: "N.I.E.", fa: "شماره NIE مندرج روی ویزای پاسپورت یا نامه Resolución خود را وارد کنید." },
+            { es: "Nombre del Padre / Madre", fa: "نام کوچک پدر و مادر را به انگلیسی بنویسید (برای تطبیق سیستم پلیس الزامی است)." },
+            { es: "Domicilio en España", fa: "آدرس باید کاملاً منطبق با برگه Empadronamiento (پادرون) جدید شما باشد." },
+          ],
+        },
+        {
+          section: "بخش ۲ و ۴: نوع کارت و امضا (Tipo de Tarjeta y Firma)",
+          fields: [
+            { es: "TARJETA INICIAL / RENOVACIÓN", fa: "برای کارت اول گزینه Tarjeta Inicial و برای تمدید گزینه Renovación را تیک بزنید." },
+            { es: "Residencia Temporal / Larga Duración", fa: "مطابق نوع مجوز اقامت خود (مثلاً دیجیتال نومد، تمکن مالی یا دانشجویی) علامت بزنید." },
+            { es: "Firma del solicitante", fa: "در محل تاریخ شهر و روز مراجعه را درج و زیر کادر را امضا کنید." },
+          ],
+        },
+      ],
+      attachments: [
+        "۲ نسخه فرم EX-17 تکمیل‌شده + برگه تاییدیه نوبت (Cita Previa)",
+        "پاسپورت اصلی + کپی صفحه اول و صفحه ویزا",
+        "نامه موافقت اقامت (Resolución Favorable)",
+        "برگه پادرون شهرداری (صادر شده در کمتر از ۹۰ روز گذشته)",
+        "۱ قطعه عکس بیومتریک زمینه سفید (سایز Carnet: 32x26mm)",
+        "رسید پرداخت شده بانک برای Tasa 790-012",
+      ],
+    },
+    m790: {
+      id: "m790",
+      code: "Modelo 790-012",
+      badge: "فیش پرداخت عوارض پلیس",
+      titleFa: "فرم پرداخت بانکی عوارض دولتی پلیس ملی (Tasa 790 Código 012)",
+      titleEs: "Liquidación de Tasa - Dirección General de la Policía (Código 012)",
+      fee: "۹.۸۴ تا ۲۱.۸۷ یورو (بر اساس خدمت)",
+      pdfUrl: "/forms/Modelo-790-012-Sample.pdf",
+      downloadName: "Modelo-790-012-Sample-Espanyaneshin.pdf",
+      officialUrl: "https://sede.policia.gob.es/portalCiudadano/_es/tramites_extranjeria_tasa790_012.php",
+      whenToUse:
+        "پیش از مراجعه به پلیس ملی برای NIE، انگشت‌نگاری کارت TIE، تمدید یا مجوز بازگشت (Autorización de Regreso) باید از سامانه آنلاین تولید، چاپ و در بانک/خودپرداز پرداخت شود.",
+      goldenTip:
+        "هر فرم ۷۹۰ روی سایت پلیس دارای یک شماره بارکد یکتا (Número de Justificante) است. هرگز از کپی فرم دیگری استفاده نکنید؛ فایل شخصی خود را آنلاین بسازید و در عابربانک (BBVA، Santander، CaixaBank) یا باجه پرداخت کنید.",
+      sections: [
+        {
+          section: "قسمت Identificación (مشخصات پرداخت‌کننده)",
+          fields: [
+            { es: "N.I.F. / N.I.E.", fa: "اگر NIE دارید آن را بنویسید؛ در غیر این صورت شماره پاسپورت را درج کنید." },
+            { es: "Apellidos y Nombre / Domicilio", fa: "نام کامل و آدرس دقیق خود در اسپانیا (حتی اگر هنوز پادرون ندارید)." },
+          ],
+        },
+        {
+          section: "قسمت Autoliquidación (انتخاب ردیف تعرفه ۲۰۲۵-۲۰۲۶)",
+          fields: [
+            { es: "TIE primera concesión (16,08 €)", fa: "برای اولین بار دریافت کارت TIE پس از ویزا یا اقامت جدید این گزینه را انتخاب کنید." },
+            { es: "TIE renovación (19,30 €)", fa: "برای تمدید کارت اقامت موقت (تمکن، کاری، نومد) این گزینه را بزنید." },
+            { es: "Asignación de NIE (9,84 €)", fa: "فقط برای درخواست شماره NIE خالی (فرم EX-15)." },
+            { es: "Forma de pago", fa: "گزینه En efectivo (پرداخت نقدی/کارت در خودپرداز یا باجه) یا Adeudo en cuenta (با کد IBAN حساب اسپانیایی)." },
+          ],
+        },
+      ],
+      attachments: [
+        "هر سه صفحه چاپ‌شده (Ejemplar para la Administración و برای خودتان)",
+        "رسید چاپی خودپرداز یا مهر پرداخت بانک (Sello / NRC)",
+      ],
+    },
+    ex00: {
+      id: "ex00",
+      code: "EX-00",
+      badge: "اقامت و تمدید تحصیلی",
+      titleFa: "فرم درخواست مجوز اقامت کوتاه‌مدت و تمدید ویزای تحصیلی",
+      titleEs: "Solicitud de Autorización de Estancia y Prórrogas (Estudios)",
+      fee: "۱۷.۴۹ یورو (کد ۷۹۰-۰۵۲)",
+      pdfUrl: "/forms/EX-00-Sample.pdf",
+      downloadName: "EX-00-Sample-Espanyaneshin.pdf",
+      officialUrl: "https://www.inclusion.gob.es/web/migraciones/modelos-generales",
+      whenToUse:
+        "برای تمدید اقامت دانشجویی (Prórroga de Estancia por Estudios)، کارآموزی یا اخذ مجوز کار دانشجویی تا ۳۰ ساعت در هفته.",
+      goldenTip:
+        "درخواست تمدید دانشجویی را از ۶۰ روز قبل تا حداکثر ۹۰ روز بعد از انقضای کارت TIE فعلی (بهتر است آنلاین با امضای دیجیتال Cl@ve یا از طریق دفتر Registro) ثبت کنید.",
+      sections: [
+        {
+          section: "بخش ۱ و ۲: اطلاعات دانشجو و نوع درخواست",
+          fields: [
+            { es: "Prórroga de estancia por estudios", fa: "برای تمدید سالانه کارت دانشجویی این گزینه را علامت بزنید." },
+            { es: "Centro de estudios", fa: "نام دقیق دانشگاه یا موسسه آموزشی رسمی مورد تایید وزارت علوم اسپانیا." },
+          ],
+        },
+        {
+          section: "الزامات مالی و بیمه‌ای (Medios Económicos y Seguro)",
+          fields: [
+            { es: "100% IPREM mensual", fa: "اثبات موجودی بانکی معادل حداقل ۶۰۰ یورو در ماه (۷,۲۰۰ یورو برای یک سال) در حساب اسپانیایی." },
+            { es: "Seguro médico sin copagos", fa: "بیمه‌نامه درمانی خصوصی کامل بدون فرانشیز (Sin copagos و Sin carencias)." },
+          ],
+        },
+      ],
+      attachments: [
+        "ثبت‌نام جدید دانشگاه (Matrícula) + کارنامه قبولی سال قبل",
+        "گواهی موجودی بانکی اسپانیایی (Certificado de Saldo)",
+        "بیمه‌نامه کامل درمانی معتبر در اسپانیا",
+        "فیش پرداخت Tasa 790 Código 052 (ردیف 1.3 معادل ۱۷.۴۹ یورو)",
+      ],
+    },
+  };
+
   /* ================================================================ */
   /*  رندر                                                            */
   /* ================================================================ */
@@ -324,6 +522,14 @@ export default function AdminImmigrationHub({
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={() => openFormsModal("ex15")}
+            className="mr-auto px-4 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md"
+          >
+            <FileDown className="w-4 h-4" />
+            <span>نمونه فرم‌های PDF و راهنمای فارسی</span>
+          </button>
         </nav>
       </header>
 
@@ -354,15 +560,25 @@ export default function AdminImmigrationHub({
                       شبیه‌ساز هوشمند بررسی کنید و نوبت‌های خالی را کشف نمایید.
                     </p>
                   </div>
-                  <a
-                    href="https://icp.administracionelectronica.gob.es/icpplus/index.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs px-4 py-2.5 rounded-xl transition-all flex items-center gap-1.5 shadow-xs shrink-0 cursor-pointer"
-                  >
-                    <span>ورود به سامانه دولتی اصلی</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => openFormsModal("ex17")}
+                      className="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-black text-xs px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <FileDown className="w-4 h-4 text-emerald-600" />
+                      <span>بانک فرم‌های PDF (EX-15, EX-17, 790)</span>
+                    </button>
+                    <a
+                      href="https://icp.administracionelectronica.gob.es/icpplus/index.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs px-4 py-2.5 rounded-xl transition-all flex items-center gap-1.5 shadow-xs shrink-0 cursor-pointer"
+                    >
+                      <span>ورود به سامانه دولتی اصلی</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
 
                 {/* تصویر مرتبط */}
@@ -595,12 +811,22 @@ export default function AdminImmigrationHub({
           {activeSubTab === "nie_tie" && (
             <section className="space-y-6">
               <div className="bg-white rounded-3xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-6">
-                <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-indigo-600" />
-                  <span>
-                    راهنمای جامع، فرم‌ها و مدارک انگشت‌نگاری و دریافت TIE / NIE
-                  </span>
-                </h2>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+                    <FileText className="w-5 h-5 text-indigo-600" />
+                    <span>
+                      راهنمای جامع، فرم‌ها و مدارک انگشت‌نگاری و دریافت TIE / NIE
+                    </span>
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => openFormsModal("ex17")}
+                    className="bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs px-4 py-2.5 rounded-xl transition-all flex items-center gap-1.5 shadow-xs shrink-0 cursor-pointer"
+                  >
+                    <FileDown className="w-4 h-4" />
+                    <span>دانلود فرم‌های PDF و راهنمای فارسی</span>
+                  </button>
+                </div>
 
                 {/* تصویر بخش */}
                 <div className="rounded-2xl overflow-hidden border border-slate-200 h-40 sm:h-48">
@@ -1177,6 +1403,219 @@ export default function AdminImmigrationHub({
             </section>
           )}
         </motion.div>
+      </AnimatePresence>
+
+      {/* ============ مودال بانک فرم‌های PDF و راهنمای تکمیل فارسی ============ */}
+      <AnimatePresence>
+        {isFormsModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+            onClick={() => setIsFormsModalOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="forms-modal-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 16 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white w-full max-w-4xl rounded-3xl border border-slate-200 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col text-right"
+              dir="rtl"
+            >
+              {/* هدر مودال */}
+              <div className="bg-gradient-to-l from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-6 flex items-start justify-between gap-4 border-b border-indigo-500/20 shrink-0">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-black">
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>PDF آماده دانلود + راهنمای تکمیل فارسی ۲۰۲۶</span>
+                  </div>
+                  <h3
+                    id="forms-modal-title"
+                    className="text-base sm:text-xl font-black text-white"
+                  >
+                    بانک نمونه فرم‌های اصلی اداری اسپانیا
+                  </h3>
+                  <p className="text-[11px] sm:text-xs text-slate-300 font-semibold">
+                    نمونه پرشده فرم‌های EX-15، EX-17، Modelo 790-012 و EX-00 را دانلود کنید و بخش به بخش به فارسی بیاموزید.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsFormsModalOpen(false)}
+                  aria-label="بستن پنجره فرم‌ها"
+                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* تب انتخاب فرم */}
+              <div className="bg-slate-50 border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap gap-2 shrink-0">
+                {(Object.keys(officialForms) as ("ex15" | "ex17" | "m790" | "ex00")[]).map(
+                  (key) => {
+                    const f = officialForms[key];
+                    const active = activeFormId === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setActiveFormId(key)}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${
+                          active
+                            ? "bg-indigo-600 text-white shadow-sm"
+                            : "bg-white text-slate-700 border border-slate-200 hover:border-indigo-300"
+                        }`}
+                      >
+                        <span className="font-mono">{f.code}</span>
+                        <span className="text-[10px] opacity-85 hidden sm:inline">
+                          ({f.badge})
+                        </span>
+                      </button>
+                    );
+                  }
+                )}
+              </div>
+
+              {/* محتوای فرم انتخاب‌شده */}
+              {(() => {
+                const form = officialForms[activeFormId];
+                return (
+                  <div className="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
+                    {/* کارت معرفی و دکمه‌های دانلود */}
+                    <div className="p-4 sm:p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-mono font-black">
+                            {form.code}
+                          </span>
+                          <span className="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-black">
+                            عوارض دولتی: {form.fee}
+                          </span>
+                        </div>
+                        <h4 className="text-sm sm:text-base font-black text-slate-900">
+                          {form.titleFa}
+                        </h4>
+                        <p className="text-[11px] font-mono font-bold text-indigo-700" dir="ltr">
+                          {form.titleEs}
+                        </p>
+                        <p className="text-xs text-slate-700 font-semibold leading-relaxed pt-1">
+                          {form.whenToUse}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
+                        <a
+                          href={form.pdfUrl}
+                          download={form.downloadName}
+                          onClick={() =>
+                            onPointsAdded?.(10, `دانلود نمونه فایل PDF فرم ${form.code}`)
+                          }
+                          className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-4 py-3 rounded-xl shadow-md transition-all cursor-pointer"
+                        >
+                          <Download className="w-4 h-4" />
+                          <span>دانلود PDF نمونه تکمیل‌شده</span>
+                        </a>
+                        <div className="flex gap-2">
+                          <a
+                            href={form.pdfUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-[11px] px-3 py-2 rounded-xl transition-all"
+                          >
+                            <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                            <span>پیش‌نمایش PDF</span>
+                          </a>
+                          <a
+                            href={form.officialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-50 text-indigo-700 border border-indigo-200 font-bold text-[11px] px-3 py-2 rounded-xl transition-all"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            <span>نسخه خام دولتی</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* نکته طلایی */}
+                    <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-xs text-amber-900 font-semibold leading-relaxed">
+                      <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                      <div>
+                        <strong className="font-black">نکته کلیدی تکمیل فرم: </strong>
+                        {form.goldenTip}
+                      </div>
+                    </div>
+
+                    {/* راهنمای بخش به بخش فارسی */}
+                    <div className="space-y-3">
+                      <h5 className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-2">
+                        <BookOpen className="w-4 h-4 text-indigo-600" />
+                        <span>راهنمای گام‌به‌گام تکمیل فیلدهای اسپانیایی به فارسی</span>
+                      </h5>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {form.sections.map((sec, sIdx) => (
+                          <div
+                            key={sIdx}
+                            className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5"
+                          >
+                            <h6 className="text-xs font-black text-indigo-950 border-b border-slate-200 pb-2">
+                              {sec.section}
+                            </h6>
+                            <ul className="space-y-2">
+                              {sec.fields.map((fld, fIdx) => (
+                                <li
+                                  key={fIdx}
+                                  className="text-[11.5px] leading-relaxed bg-white p-2.5 rounded-xl border border-slate-200/70"
+                                >
+                                  <span
+                                    className="font-mono font-black text-indigo-700 block mb-0.5"
+                                    dir="ltr"
+                                  >
+                                    {fld.es}
+                                  </span>
+                                  <span className="text-slate-700 font-semibold">
+                                    {fld.fa}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* پیوست‌های الزامی */}
+                    <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+                      <h5 className="text-xs font-black text-emerald-950 flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                        <span>مدارک پیوست الزامی همراه با این فرم:</span>
+                      </h5>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {form.attachments.map((att, aIdx) => (
+                          <div
+                            key={aIdx}
+                            className="flex items-center gap-2 text-[11px] font-bold text-emerald-900 bg-white/80 px-3 py-2 rounded-xl border border-emerald-200/60"
+                          >
+                            <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-mono flex items-center justify-center shrink-0">
+                              {aIdx + 1}
+                            </span>
+                            <span>{att}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
+            </motion.div>
+          </motion.div>
+        )}
       </AnimatePresence>
     </article>
   );

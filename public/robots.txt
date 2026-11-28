@@ -1,10 +1,27 @@
-# robots.txt for EspanyaNeshin (اسپانیانشین)
+# robots.txt for Spain-Neshin (اسپانیا‌نشین) — https://Spain-iran.ir
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /private/
 
-# Host and Sitemap mapping
-Host: https://espanyaneshin.es
-Sitemap: https://espanyaneshin.es/sitemap.xml
+Host: https://Spain-iran.ir
+Sitemap: https://Spain-iran.ir/sitemap.xml

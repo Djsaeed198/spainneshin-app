@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
@@ -232,36 +233,33 @@ Respond completely in Persian (Farsi) using well-formatted markdown, brief parag
 });
 
 // 4. SEO Special endpoints for direct indexable responses
-app.get('/robots.txt', (req, res) => {
+app.get('/robots.txt', (_req, res) => {
+  const robotsPath = path.join(process.cwd(), 'public', 'robots.txt');
   res.type('text/plain');
+  if (fs.existsSync(robotsPath)) {
+    res.send(fs.readFileSync(robotsPath, 'utf-8'));
+    return;
+  }
   res.send(`User-agent: *
 Allow: /
 
-Sitemap: https://espanyanexen.es/sitemap.xml`);
+Sitemap: https://Spain-iran.ir/sitemap.xml`);
 });
 
-app.get('/sitemap.xml', (req, res) => {
+app.get('/sitemap.xml', (_req, res) => {
+  const sitemapPath = path.join(process.cwd(), 'public', 'sitemap.xml');
   res.type('application/xml');
+  if (fs.existsSync(sitemapPath)) {
+    res.send(fs.readFileSync(sitemapPath, 'utf-8'));
+    return;
+  }
   res.send(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Primary Persian Portal links -->
   <url>
-    <loc>https://espanyanexen.es/</loc>
-    <lastmod>2026-05-24</lastmod>
+    <loc>https://Spain-iran.ir/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://espanyanexen.es/calculator</loc>
-    <lastmod>2026-05-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://espanyanexen.es/residency</loc>
-    <lastmod>2026-05-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
 </urlset>`);
 });

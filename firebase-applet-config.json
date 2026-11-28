@@ -3,7 +3,10 @@
   "appId": "1:646991957037:web:c59575c5a77a784a193ca4",
   "apiKey": "AIzaSyDactujqbu3a2C_jkYlf-5bNy5ksQ6x2aU",
   "authDomain": "braided-armor-25xj8.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-4ad93d49-ab02-466d-8815-d5345c21562e",
   "storageBucket": "braided-armor-25xj8.firebasestorage.app",
   "messagingSenderId": "646991957037",
-  "measurementId": ""
+  "measurementId": "",
+  "oAuthClientId": "646991957037-qj5phqfvfk1mso5d0e3gcr02c6mum6s1.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
 }

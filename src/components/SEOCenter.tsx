@@ -18,9 +18,9 @@ interface SEOCenterProps {
 
 export default function SEOCenter({ onPointsAdded }: SEOCenterProps) {
   // Page custom meta tags state for live sync
-  const [customTitle, setCustomTitle] = useState("اسپانیانشین | درگاه هوشمند ایرانیان مقیم اسپانیا");
-  const [customDesc, setCustomDesc] = useState("جامع‌ترین پرتال همیاری و خدمات هوشمند فارسی‌زبانان مقیم اسپانیا؛ ردیابی هوشمند پرونده‌های اقامت و محاسبات دقیق مالیاتی.");
-  const [customKeywords, setCustomKeywords] = useState("اقامت اسپانیا, ایرانیان اسپانیا, تمکن مالی اسپانیا, مالیات اسپانیا");
+  const [customTitle, setCustomTitle] = useState("اسپانیا‌نشین | مرجع مهاجرت، اقامت و مالیات اسپانیا ۲۰۲۶");
+  const [customDesc, setCustomDesc] = useState("پرتال جامع اسپانیا‌نشین (Spain-Neshin): راهنمای اقامت، ویزای دیجیتال نومد، NIE و TIE، مالیات IRPF و زندگی در اسپانیا با استناد به منابع رسمی.");
+  const [customKeywords, setCustomKeywords] = useState("اسپانیا‌نشین, Spain-Neshin, اقامت اسپانیا, ویزای دیجیتال نومد اسپانیا, NIE, TIE, قانون بکهام, مالیات IRPF, Spain-iran.ir");
   const [isSynced, setIsSynced] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
 
@@ -74,34 +74,154 @@ export default function SEOCenter({ onPointsAdded }: SEOCenterProps) {
     const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://espanyanexen.es/</loc>
-    <lastmod>2026-07-14</lastmod>
+    <loc>https://Spain-iran.ir/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://espanyanexen.es/?tab=services</loc>
-    <lastmod>2026-07-14</lastmod>
+    <loc>https://Spain-iran.ir/درباره-ما</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/اسپانیا</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://espanyanexen.es/?tab=community</loc>
-    <lastmod>2026-07-14</lastmod>
+    <loc>https://Spain-iran.ir/خدمات-مهاجرتی</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/خدمات-اداری</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/تماس-با-ما</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/داشبورد</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/ویزای-دیجیتال-نومد-اسپانیا</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/مالیات-و-بانک-اسپانیا</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/چک-لیست-اقامت-اسپانیا</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/ابزارها-و-صرافی-یورو</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.7</priority>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://espanyanexen.es/?tab=immigration</loc>
-    <lastmod>2026-07-14</lastmod>
+    <loc>https://Spain-iran.ir/مجله/عادی-سازی-اقامت-اسپانیا-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/مجله/لغو-ویزای-طلایی-اسپانیا-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/مجله/شرایط-مالی-ویزای-دیجیتال-نومد-اسپانیا-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/مجله/ویزای-تمکن-مالی-اسپانیا-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/مجله/بازار-کار-اسپانیا-و-زبان-اسپانیایی-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/مجله/راهنمای-اجاره-خانه-در-اسپانیا-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/مجله/هشدارهای-پناهندگی-در-اسپانیا-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://espanyanexen.es/?tab=tools</loc>
-    <lastmod>2026-07-14</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://Spain-iran.ir/مجله/مقایسه-هزینه-زندگی-در-شهرهای-اسپانیا-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/شهرها/مهاجرت-و-زندگی-در-مادرید-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/شهرها/مهاجرت-و-زندگی-در-بارسلونا-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/شهرها/مهاجرت-و-زندگی-در-والنسیا-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/شهرها/مهاجرت-و-زندگی-در-مالاگا-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/شهرها/مهاجرت-و-زندگی-در-سویا-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://Spain-iran.ir/شهرها/مهاجرت-و-زندگی-در-بیلبائو-۲۰۲۶</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>`;
 
@@ -117,13 +237,33 @@ export default function SEOCenter({ onPointsAdded }: SEOCenterProps) {
   };
 
   const handleDownloadRobots = () => {
-    const robotsContent = `# Robots.txt for Spain-Neshin (Espanyanexen)
+    const robotsContent = `# robots.txt for Spain-Neshin (اسپانیا‌نشین) — https://Spain-iran.ir
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin/
+Disallow: /private/
 
-Sitemap: https://espanyanexen.es/sitemap.xml`;
+Host: https://Spain-iran.ir
+Sitemap: https://Spain-iran.ir/sitemap.xml`;
 
     const blob = new Blob([robotsContent], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
@@ -325,16 +465,16 @@ Sitemap: https://espanyanexen.es/sitemap.xml`;
 
           {/* Google Result Card */}
           <div className="bg-white p-4.5 rounded-2xl border border-slate-200 text-right space-y-1.5 shadow-xs">
-            <div className="flex items-center gap-2 text-[10px] text-slate-500 font-semibold">
-              <span>🇮🇹 https://espanyanexen.es</span>
+            <div className="flex items-center gap-2 text-[10px] text-slate-500 font-semibold" dir="ltr">
+              <span>🇪🇸 https://Spain-iran.ir</span>
               <span>›</span>
-              <span>fa</span>
+              <span>راهنماها</span>
             </div>
             
-            {/* Title Link */}
-            <a href="#serp" className="text-sm md:text-base font-black text-[#1a0dab] hover:underline block leading-tight">
+            {/* Title Preview */}
+            <div className="text-sm md:text-base font-black text-[#1a0dab] hover:underline block leading-tight cursor-pointer">
               {customTitle}
-            </a>
+            </div>
 
             {/* Description Text */}
             <p className="text-[11px] sm:text-xs text-[#4d5156] leading-relaxed font-semibold">

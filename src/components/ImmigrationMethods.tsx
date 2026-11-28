@@ -54,9 +54,10 @@ interface VisaMethod {
 
 interface ImmigrationMethodsProps {
   onOpenNomadPortal?: () => void;
+  onOpenContact?: () => void;
 }
 
-export default function ImmigrationMethods({ onOpenNomadPortal }: ImmigrationMethodsProps = {}) {
+export default function ImmigrationMethods({ onOpenNomadPortal, onOpenContact }: ImmigrationMethodsProps = {}) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
@@ -688,13 +689,14 @@ export default function ImmigrationMethods({ onOpenNomadPortal }: ImmigrationMet
               <Calculator className="w-4 h-4 text-slate-950" />
               <span>ماشین حساب سنجش سریع روش اقامتی</span>
             </button>
-            <a
-              href="#methods-list"
-              className="bg-white/10 hover:bg-white/15 border border-white/10 text-white text-xs font-black px-6 py-3.5 rounded-2xl flex items-center gap-2.5 transition-all duration-300 active:scale-95"
+            <button
+              type="button"
+              onClick={() => document.getElementById("methods-list")?.scrollIntoView({ behavior: "smooth" })}
+              className="bg-white/10 hover:bg-white/15 border border-white/10 text-white text-xs font-black px-6 py-3.5 rounded-2xl flex items-center gap-2.5 transition-all duration-300 active:scale-95 cursor-pointer"
             >
               <Compass className="w-4 h-4 text-red-500" />
               <span>مشاهده مستقیم کارتها</span>
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -1425,8 +1427,12 @@ export default function ImmigrationMethods({ onOpenNomadPortal }: ImmigrationMet
                       <p className="font-semibold text-slate-300">نیاز به هماهنگی مصاحبه و خدمات ترجمه دارید؟ با وکلای ما تماس بگیرید.</p>
                       <button 
                         onClick={() => {
-                          const contactEl = document.getElementById("profile-about-and-contact-section");
-                          contactEl?.scrollIntoView({ behavior: "smooth" });
+                          if (onOpenContact) {
+                            onOpenContact();
+                          } else {
+                            const contactEl = document.getElementById("page-content-anchor");
+                            contactEl?.scrollIntoView({ behavior: "smooth" });
+                          }
                         }}
                         className="bg-amber-400 hover:bg-amber-500 text-slate-950 px-4 py-2 rounded-xl font-black cursor-pointer transition-all active:scale-95 text-xs"
                       >
